@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>有限会社 佐々木経営計算センター｜神戸の経営計算・記帳代行・会計事務</title>
+<meta name="description" content="神戸市中央区の有限会社 佐々木経営計算センター。経営計算・記帳代行・会計事務の受託。3D 懐中時計ブランド TOKIWAZA の運営会社。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#18202b; --sub:#5b6575; --line:#e2e5ea; --paper:#fbfaf7; --soft:#f2f0ea;
+    --navy:#14284a; --navy2:#1f3d6b; --gold:#b08d57; --gold2:#d8bf8f;
+    --serif:"Shippori Mincho","Yu Mincho","Hiragino Mincho ProN",serif;
+    --sans:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;
+    --latin:"Cormorant Garamond",Georgia,serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.9;font-size:16px;-webkit-text-size-adjust:100%;overflow-x:hidden}
+  a{color:inherit}
+  img,video{max-width:100%;display:block}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* header */
+  header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .35s,box-shadow .35s,color .35s;color:#fff}
+  header.solid{background:rgba(251,250,247,.94);backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--line);color:var(--ink)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{text-decoration:none;display:flex;align-items:center;gap:12px}
+  .logo .seal{width:36px;height:36px;border:1.5px solid currentColor;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:17px;font-weight:700}
+  .logo .t{font-family:var(--serif);font-weight:700;font-size:17px;letter-spacing:.08em;line-height:1.2}
+  .logo .t small{display:block;font-family:var(--latin);font-size:11px;letter-spacing:.2em;font-weight:500;opacity:.75}
+  nav a{text-decoration:none;margin-left:28px;font-size:14px;letter-spacing:.08em;position:relative}
+  nav a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:1px;background:var(--gold);transition:width .3s}
+  nav a:hover::after{width:100%}
+  nav a.cta{border:1px solid currentColor;padding:7px 18px;border-radius:2px}
+  nav a.cta::after{display:none}
+
+  /* hero */
+  .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;background:radial-gradient(1200px 700px at 80% 20%,#24477a 0%,var(--navy) 55%,#0c1a33 100%);color:#fff;overflow:hidden}
+  #ledger{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+  .hero .ring{position:absolute;right:-180px;top:50%;width:720px;height:720px;transform:translateY(-50%);opacity:.22;pointer-events:none}
+  .hero .ring circle,.hero .ring line{stroke:var(--gold2);fill:none}
+  .hero .ring .hand{transform-origin:360px 360px;animation:spin 60s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .hero .in{position:relative;z-index:2;padding-top:120px;padding-bottom:80px}
+  .eyebrow{font-family:var(--latin);letter-spacing:.32em;font-size:13px;color:var(--gold2);margin:0 0 22px}
+  .hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(28px,6.2vw,68px);line-height:1.38;letter-spacing:.06em;margin:0 0 28px}
+  .hero h1 em{font-style:normal;color:var(--gold2)}
+  .hero p.lead{max-width:600px;color:#dbe3ef;margin:0 0 40px;font-size:clamp(15px,1.6vw,17px)}
+  .btns{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 30px;text-decoration:none;font-size:15px;letter-spacing:.08em;border-radius:2px;transition:transform .2s,background .2s}
+  .btn.gold{background:var(--gold);color:#fff}
+  .btn.gold:hover{background:#9c7a45;transform:translateY(-2px)}
+  .btn.line{border:1px solid rgba(255,255,255,.5);color:#fff}
+  .btn.line:hover{background:rgba(255,255,255,.08)}
+  .scroll{position:absolute;left:50%;bottom:28px;z-index:2;transform:translateX(-50%);font-family:var(--latin);letter-spacing:.3em;font-size:11px;color:#b9c4d6;text-align:center}
+  .scroll::after{content:"";display:block;width:1px;height:44px;margin:10px auto 0;background:linear-gradient(#b9c4d6,transparent);animation:drop 2s ease-in-out infinite}
+  @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* sections */
+  section{padding:120px 0;position:relative}
+  .head{display:flex;align-items:flex-end;gap:24px;margin-bottom:56px;flex-wrap:wrap}
+  .head .en{font-family:var(--latin);font-size:clamp(44px,7vw,84px);line-height:.9;color:var(--navy);letter-spacing:.02em}
+  .head h2{font-family:var(--serif);font-size:18px;margin:0 0 8px;letter-spacing:.2em;color:var(--gold)}
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+  .reveal.on{opacity:1;transform:none}
+
+  /* message */
+  .message{display:grid;grid-template-columns:1.05fr 1fr;gap:72px;align-items:center}
+  .message h3{font-family:var(--serif);font-size:clamp(24px,3.2vw,34px);line-height:1.7;margin:0 0 24px;letter-spacing:.05em;color:var(--navy)}
+  .message p{color:var(--sub);margin:0 0 18px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+  .stats div{background:#fff;padding:34px 26px}
+  .stats b{display:block;font-family:var(--latin);font-size:46px;line-height:1;color:var(--navy);font-weight:600}
+  .stats span{font-size:13px;color:var(--sub);letter-spacing:.06em}
+
+  /* services */
+  .svc{background:var(--soft)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .card{background:#fff;padding:44px 34px 40px;position:relative;overflow:hidden;transition:transform .35s,box-shadow .35s}
+  .card::before{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:var(--gold);transition:width .5s}
+  .card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(20,40,74,.10)}
+  .card:hover::before{width:100%}
+  .card .no{position:absolute;right:22px;top:12px;font-family:var(--latin);font-size:64px;color:#efe9dc;line-height:1}
+  .card svg{width:46px;height:46px;stroke:var(--navy);fill:none;stroke-width:1.4;margin-bottom:22px;position:relative}
+  .card h3{font-family:var(--serif);font-size:22px;margin:0 0 6px;color:var(--navy);letter-spacing:.06em;position:relative}
+  .card .k{font-family:var(--latin);font-size:13px;color:var(--gold);letter-spacing:.2em;margin-bottom:18px}
+  .card p{margin:0 0 18px;color:var(--sub);font-size:15px}
+  .card ul{margin:0;padding:0;list-style:none;font-size:14px;border-top:1px solid var(--line)}
+  .card li{padding:10px 0 10px 18px;border-bottom:1px solid var(--line);position:relative}
+  .card li::before{content:"";position:absolute;left:2px;top:50%;width:6px;height:6px;border:1px solid var(--gold);transform:translateY(-50%) rotate(45deg)}
+  .scope{margin-top:36px;font-size:13px;color:var(--sub);text-align:center}
+
+  /* values */
+  .values{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+  .val{padding:44px 34px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .val:last-child{border-right:none}
+  .val .kj{font-family:var(--serif);font-size:56px;color:var(--navy);line-height:1;margin-bottom:18px}
+  .val h3{font-size:17px;margin:0 0 10px;letter-spacing:.08em}
+  .val p{margin:0;color:var(--sub);font-size:15px}
+
+  /* flow */
+  .flowsec{background:var(--navy);color:#fff}
+  .flowsec .head .en{color:#fff}
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+  .flow::before{content:"";position:absolute;left:12.5%;right:12.5%;top:38px;height:1px;background:rgba(216,191,143,.45)}
+  .step{text-align:center;padding:0 18px;position:relative}
+  .step .dot{width:76px;height:76px;margin:0 auto 26px;border-radius:50%;border:1px solid var(--gold2);display:grid;place-items:center;background:var(--navy);font-family:var(--latin);font-size:26px;color:var(--gold2)}
+  .step h3{font-family:var(--serif);font-size:19px;margin:0 0 10px;letter-spacing:.08em}
+  .step p{margin:0;color:#c3cede;font-size:14px}
+
+  /* company */
+  .co{display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:start}
+  table.info{width:100%;border-collapse:collapse}
+  table.info th,table.info td{border-bottom:1px solid var(--line);padding:22px 8px;text-align:left;vertical-align:top;font-size:15px}
+  table.info tr:first-child th,table.info tr:first-child td{border-top:1px solid var(--navy)}
+  table.info th{width:30%;font-weight:500;color:var(--navy);letter-spacing:.1em;white-space:nowrap}
+  .maplink{display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-decoration:none;background:var(--navy);color:#fff;padding:44px 36px;position:relative;overflow:hidden;transition:background .3s}
+  .maplink::after{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border:1px solid rgba(216,191,143,.3);border-radius:50%}
+  .maplink:hover{background:var(--navy2)}
+  .maplink svg{width:40px;height:40px;stroke:var(--gold2);fill:none;stroke-width:1.5}
+  .maplink .ml1{font-family:var(--latin);letter-spacing:.3em;color:var(--gold2);font-size:14px}
+  .maplink .ml2{font-family:var(--serif);font-size:17px;line-height:1.8}
+  .maplink .ml3{margin-top:8px;font-size:14px;border-bottom:1px solid var(--gold2);padding-bottom:2px}
+
+  /* brand */
+  .brand{background:#0b0d11;color:#e9e4d8;overflow:hidden}
+  .brand .grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+  .brand .media{position:relative;aspect-ratio:1/1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px rgba(216,191,143,.25),0 30px 80px rgba(0,0,0,.6)}
+  .brand .media video,.brand .media img{width:100%;height:100%;object-fit:cover}
+  .brand .mk{font-family:var(--latin);font-size:clamp(40px,6vw,64px);letter-spacing:.22em;font-weight:500;margin:0;line-height:1.1}
+  .brand .mkj{font-family:var(--serif);letter-spacing:.6em;color:var(--gold2);margin:6px 0 30px}
+  .brand p{color:#b9b3a6}
+  .brand a.btn{border:1px solid var(--gold2);color:var(--gold2);margin-top:18px}
+  .brand a.btn:hover{background:rgba(216,191,143,.1)}
+
+  /* contact */
+  .contact{text-align:center;background:linear-gradient(180deg,var(--paper),var(--soft))}
+  .contact .box{max-width:720px;margin:0 auto;background:#fff;padding:64px 40px;border:1px solid var(--line);position:relative}
+  .contact .box::before,.contact .box::after{content:"";position:absolute;width:28px;height:28px;border:1px solid var(--gold)}
+  .contact .box::before{left:-1px;top:-1px;border-right:none;border-bottom:none}
+  .contact .box::after{right:-1px;bottom:-1px;border-left:none;border-top:none}
+  .contact h3{font-family:var(--serif);font-size:26px;margin:0 0 16px;color:var(--navy);letter-spacing:.08em}
+  .contact .mail{display:inline-flex;align-items:center;gap:12px;margin:22px 0 14px;font-family:var(--latin);font-size:clamp(22px,3.4vw,30px);color:var(--navy);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:4px;word-break:break-all}
+  .contact .note{font-size:13px;color:var(--sub);margin:0}
+
+  footer{background:#0c1a33;color:#9fadc2;padding:48px 0 36px;font-size:13px}
+  footer .wrap{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px}
+  footer .fl{font-family:var(--serif);color:#fff;font-size:16px;letter-spacing:.1em}
+  footer a{text-decoration:none;margin-left:18px}
+  footer a:hover{color:#fff}
+
+  .totop{position:fixed;right:20px;bottom:20px;z-index:40;width:46px;height:46px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;text-decoration:none;opacity:0;pointer-events:none;transition:opacity .3s}
+  .totop.on{opacity:.9;pointer-events:auto}
+
+  @media (max-width:900px){
+    nav{display:none}
+    section{padding:84px 0}
+    .message,.co,.brand .grid{grid-template-columns:1fr;gap:44px}
+    .cards,.values{grid-template-columns:1fr}
+    .val{border-right:none}
+    .flow{grid-template-columns:1fr 1fr;row-gap:44px}
+    .flow::before{display:none}
+    .hero .ring{right:-320px;opacity:.14}
+    .brand .media{max-width:360px;margin:0 auto}
+  }
+  @media (max-width:520px){
+    .wrap{padding:0 16px}
+    .stats b{font-size:36px}
+    table.info th{display:block;width:auto;border-bottom:none;padding-bottom:0;white-space:normal}
+    table.info td{display:block;padding-top:6px}
+    table.info tr:first-child td{border-top:none}
+    .contact .box{padding:48px 20px}
+    .scroll{display:none}
+    .eyebrow{letter-spacing:.18em;font-size:11px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="seal">佐</span><span class="t"><small>SASAKI KEIEI KEISAN CENTER</small>佐々木経営計算センター</span></a>
+    <nav>
+      <a href="#message">私たちについて</a>
+      <a href="#service">業務内容</a>
+      <a href="#flow">ご依頼の流れ</a>
+      <a href="#company">会社概要</a>
+      <a class="cta" href="#contact">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <canvas id="ledger" aria-hidden="true"></canvas>
+  <svg class="ring" viewBox="0 0 720 720" aria-hidden="true">
+    <circle cx="360" cy="360" r="350" stroke-width="1"/>
+    <circle cx="360" cy="360" r="300" stroke-width=".6"/>
+    <g id="ticks"></g>
+    <line class="hand" x1="360" y1="360" x2="360" y2="70" stroke-width="1.2"/>
+  </svg>
+  <div class="wrap in">
+    <p class="eyebrow reveal">ACCOUNTING &amp; MANAGEMENT FIGURES ・ KOBE</p>
+    <h1 class="reveal">数字を<em>正確</em>に刻み、<br>経営の明日を<em>照らす</em>。</h1>
+    <p class="lead reveal">有限会社 佐々木経営計算センターは、神戸市中央区で経営計算・記帳代行・会計事務をお引き受けしています。日々の帳簿づけから経営判断に使う資料まで、正確で読みやすい数字をお届けします。</p>
+    <div class="btns reveal">
+      <a class="btn gold" href="#contact">ご相談・お問い合わせ &rarr;</a>
+      <a class="btn line" href="#service">業務内容を見る</a>
+    </div>
+  </div>
+  <div class="scroll">SCROLL</div>
+</div>
+
+<section id="message">
+  <div class="wrap">
+    <div class="head reveal"><div class="en">Message</div><h2>私たちについて</h2></div>
+    <div class="message">
+      <div class="reveal">
+        <h3>一枚の伝票から、<br>会社の姿が見えてくる。</h3>
+        <p>領収書や通帳に並ぶ一つひとつの数字は、会社が日々重ねてきた仕事の記録です。私たちはそれを丁寧に整え、経営者の方が「いま、会社はどうなっているのか」をひと目でつかめる形にしてお渡しします。</p>
+        <p>帳簿づけや会計の事務を任せていただくことで、お客さまには本業に向き合う時間を。数字の確かさで、毎日の判断を支えます。</p>
+      </div>
+      <div class="stats reveal">
+        <div><b>01</b><span>経営計算</span></div>
+        <div><b>02</b><span>記帳代行</span></div>
+        <div><b>03</b><span>会計事務の受託</span></div>
+        <div><b>KOBE</b><span>神戸市中央区</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="svc" id="service">
+  <div class="wrap">
+    <div class="head reveal"><div class="en">Service</div><h2>業務内容</h2></div>
+    <div class="cards">
+      <div class="card reveal">
+        <span class="no">01</span>
+        <svg viewBox="0 0 48 48"><path d="M6 40h36M10 40V26M19 40V18M28 40V22M37 40V10"/><path d="M8 20l9-8 9 5 13-11"/></svg>
+        <h3>経営計算</h3>
+        <div class="k">MANAGEMENT FIGURES</div>
+        <p>月々の数字をまとめ、売上・経費・利益の動きがひと目で分かる資料にします。</p>
+        <ul><li>月次の集計と試算表の作成</li><li>前月・前年との比較</li><li>経営の判断に使う資料づくり</li></ul>
+      </div>
+      <div class="card reveal">
+        <span class="no">02</span>
+        <svg viewBox="0 0 48 48"><rect x="9" y="5" width="30" height="38" rx="2"/><path d="M15 14h18M15 21h18M15 28h12M15 35h8"/></svg>
+        <h3>記帳代行</h3>
+        <div class="k">BOOKKEEPING</div>
+        <p>領収書・請求書・通帳などをお預かりし、会計帳簿への入力をお引き受けします。</p>
+        <ul><li>領収書・請求書の入力</li><li>預金通帳の取引の記帳</li><li>帳簿の整理と保管のお手伝い</li></ul>
+      </div>
+      <div class="card reveal">
+        <span class="no">03</span>
+        <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path d="M24 13v11l7 5"/><path d="M24 4v3M24 41v3M4 24h3M41 24h3"/></svg>
+        <h3>会計事務の受託</h3>
+        <div class="k">ACCOUNTING OFFICE WORK</div>
+        <p>毎月くり返す会計の事務をまとめてお任せいただけます。社内の手間と時間を減らします。</p>
+        <ul><li>日々の会計事務の代行</li><li>資料の整理と受け渡し</li><li>業務の範囲はご相談のうえ決定</li></ul>
+      </div>
+    </div>
+    <p class="scope reveal">※ 税務代理・税務書類の作成・税務相談は、税理士の業務のため当社では行っておりません。</p>
+  </div>
+</section>
+
+<section id="values">
+  <div class="wrap">
+    <div class="head reveal"><div class="en">Policy</div><h2>大切にしていること</h2></div>
+    <div class="values">
+      <div class="val reveal"><div class="kj">正</div><h3>正確であること</h3><p>一つの数字の誤りが、判断を誤らせます。入力と確認を重ね、確かな数字をお渡しします。</p></div>
+      <div class="val reveal"><div class="kj">明</div><h3>わかりやすいこと</h3><p>専門の言葉をなるべく使わず、経営者の方がすぐに読める形でお伝えします。</p></div>
+      <div class="val reveal"><div class="kj">守</div><h3>秘密を守ること</h3><p>お預かりする資料は会社の大切な情報です。外に出すことなく、責任をもって取り扱います。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flowsec" id="flow">
+  <div class="wrap">
+    <div class="head reveal"><div class="en">Flow</div><h2>ご依頼の流れ</h2></div>
+    <div class="flow">
+      <div class="step reveal"><div class="dot">01</div><h3>ご相談</h3><p>メールで、いまのお困りごとやご希望をお知らせください。</p></div>
+      <div class="step reveal"><div class="dot">02</div><h3>お見積り</h3><p>業務の範囲と量をうかがい、お見積りをお出しします。</p></div>
+      <div class="step reveal"><div class="dot">03</div><h3>資料のお預かり</h3><p>領収書・通帳などの資料をお預かりします。</p></div>
+      <div class="step reveal"><div class="dot">04</div><h3>作成・お渡し</h3><p>帳簿・資料を作成し、内容をご説明してお渡しします。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="company">
+  <div class="wrap">
+    <div class="head reveal"><div class="en">Company</div><h2>会社概要</h2></div>
+    <div class="co">
+      <table class="info reveal">
+        <tr><th>商号</th><td>有限会社 佐々木経営計算センター<br><small style="color:var(--sub)">Sasaki Keiei Keisan Center Co., Ltd.</small></td></tr>
+        <tr><th>代表者</th><td>代表取締役　佐々木 康二</td></tr>
+        <tr><th>所在地</th><td>〒650-0012<br>兵庫県神戸市中央区北長狭通3丁目6-4<br>SKビル802</td></tr>
+        <tr><th>事業内容</th><td>経営計算・記帳代行・会計事務の受託<br>3D 時計作品・アプリケーションの企画、制作、販売</td></tr>
+        <tr><th>運営ブランド</th><td>TOKIWAZA（時技）</td></tr>
+        <tr><th>法人番号</th><td>7140002025487</td></tr>
+      </table>
+      <div class="reveal">
+        <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%85%B5%E5%BA%AB%E7%9C%8C%E7%A5%9E%E6%88%B8%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%8C%97%E9%95%B7%E7%8B%AD%E9%80%9A3%E4%B8%81%E7%9B%AE6-4" target="_blank" rel="noopener">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44s14-13.4 14-24a14 14 0 0 0-28 0c0 10.6 14 24 14 24z"/><circle cx="24" cy="20" r="5"/></svg>
+          <span class="ml1">ACCESS</span>
+          <span class="ml2">〒650-0012<br>兵庫県神戸市中央区北長狭通3丁目6-4<br>SKビル802</span>
+          <span class="ml3">Google マップで見る &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="brand" id="brand">
+  <div class="wrap grid">
+    <div class="media reveal">
+      <video autoplay muted loop playsinline preload="metadata" poster="../img/watch_motion_poster.jpg" aria-label="TOKIWAZA の3D懐中時計が実時刻で動く様子">
+        <source src="../img/watch_motion.webm" type="video/webm"><source src="../img/watch_motion.mp4" type="video/mp4">
+        <img src="../img/watch_motion_poster.jpg" alt="">
+      </video>
+    </div>
+    <div class="reveal">
+      <p class="eyebrow">OUR BRAND</p>
+      <p class="mk">TOKIWAZA</p>
+      <p class="mkj">時 技</p>
+      <p>数字を一つずつ正しく積み上げる仕事は、歯車を一枚ずつ噛み合わせる時計づくりに通じます。当社は、実時刻で動く 3D 機械式トゥールビヨン懐中時計のブランド「TOKIWAZA（時技）」を運営しています。</p>
+      <p>歯車の歯数から回転の比まで実物の時計に合わせて組み上げた、スマートフォンと PC のための作品です。法人さまの記念品・贈答品として、名入れのご相談も承ります。</p>
+      <a class="btn" href="../index.html">TOKIWAZA のサイトへ &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="head reveal" style="justify-content:center"><div class="en">Contact</div><h2>お問い合わせ</h2></div>
+    <div class="box reveal">
+      <h3>まずはお気軽にご相談ください</h3>
+      <p>ご相談・お見積りは、メールでお受けしています。</p>
+      <a class="mail" href="mailto:info@tokiwaza.com">info@tokiwaza.com</a>
+      <p class="note">件名に「会計のご相談」とお書きのうえ、会社名・ご担当者名・ご相談の内容をお知らせください。<br>内容を確認し、折り返しご連絡いたします。</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><div class="fl">有限会社 佐々木経営計算センター</div>〒650-0012 兵庫県神戸市中央区北長狭通3丁目6-4 SKビル802</div>
+    <div><a href="#service">業務内容</a><a href="#company">会社概要</a><a href="../index.html">TOKIWAZA</a><a href="../privacy.html">プライバシーポリシー</a><br><span style="display:block;text-align:right;margin-top:10px">&copy; 2026 Sasaki Keiei Keisan Center Co., Ltd.</span></div>
+  </div>
+</footer>
+
+<a class="totop" id="totop" href="#top" aria-label="ページの先頭へ">&uarr;</a>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* header + to-top */
+  var hd=document.getElementById('hd'), tt=document.getElementById('totop');
+  function onScroll(){ var y=window.scrollY||0; hd.classList.toggle('solid', y>window.innerHeight*0.7); tt.classList.toggle('on', y>600); }
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* reveal */
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window) || reduce){ els.forEach(function(e){e.classList.add('on')}); }
+  else{
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target);} }); },{threshold:.12});
+    els.forEach(function(e,i){ e.style.transitionDelay=((i%4)*0.08)+'s'; io.observe(e); });
+  }
+
+  /* dial ticks */
+  var g=document.getElementById('ticks'), ns='http://www.w3.org/2000/svg';
+  for(var i=0;i<60;i++){ var a=i*6*Math.PI/180, r1=i%5?338:322, l=document.createElementNS(ns,'line');
+    l.setAttribute('x1',360+Math.sin(a)*r1); l.setAttribute('y1',360-Math.cos(a)*r1);
+    l.setAttribute('x2',360+Math.sin(a)*350); l.setAttribute('y2',360-Math.cos(a)*350);
+    l.setAttribute('stroke-width', i%5?.6:1.4); g.appendChild(l); }
+  /* hand follows real seconds */
+  var hand=document.querySelector('.hero .hand');
+  if(hand){ var s=new Date(); hand.style.animationDelay='-'+(s.getSeconds()+s.getMilliseconds()/1000)+'s'; }
+
+  /* ledger figures drifting in the hero */
+  var cv=document.getElementById('ledger'); if(!cv) return;
+  var ctx=cv.getContext('2d'), W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2), cols=[];
+  function rnd(a,b){return a+Math.random()*(b-a)}
+  function fig(){ var n=Math.floor(rnd(1000,9999999)); return n.toLocaleString('ja-JP'); }
+  function size(){ W=cv.clientWidth; H=cv.clientHeight; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    cols=[]; var step=W<600?110:150; for(var x=20;x<W;x+=step){ cols.push({x:x+rnd(-10,10), y:rnd(-H,0), v:rnd(.12,.35), items:Array.from({length:14},fig)}); } draw(); }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    ctx.font='13px "Cormorant Garamond", Georgia, serif'; ctx.textAlign='right';
+    for(var i=0;i<cols.length;i++){ var c=cols[i];
+      for(var j=0;j<c.items.length;j++){ var y=c.y+j*34; var yy=((y%(H+480))+H+480)%(H+480)-240;
+        var fade=Math.max(0,Math.min(1,(yy/H)))*(1-Math.max(0,(yy/H)-.6)*2.2);
+        ctx.fillStyle='rgba(216,191,143,'+(0.10+0.25*Math.max(0,fade)).toFixed(3)+')';
+        ctx.fillText(c.items[j], c.x+90, yy);
+        if(j%5===4){ ctx.fillStyle='rgba(216,191,143,'+(0.06*Math.max(0,fade)).toFixed(3)+')'; ctx.fillRect(c.x+10,yy+8,80,1); }
+      } }
+  }
+  var last=0;
+  function tick(t){ if(t-last>33){ for(var i=0;i<cols.length;i++) cols[i].y+=cols[i].v*(t-last)/16; draw(); last=t; } if(!document.hidden) req=requestAnimationFrame(tick); }
+  var req; size(); addEventListener('resize', function(){ size(); });
+  if(!reduce){ req=requestAnimationFrame(tick); document.addEventListener('visibilitychange',function(){ if(!document.hidden){ last=performance.now(); req=requestAnimationFrame(tick);} }); }
+})();
+</script>
+</body>
+</html>
