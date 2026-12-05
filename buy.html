@@ -86,6 +86,13 @@
 .say blockquote { font-family: var(--serif); font-size: clamp(19px, 2.4vw, 28px); line-height: 2.1; letter-spacing: .1em; margin: 0 auto; max-width: 26em; }
 [data-lang="en"] .say blockquote { letter-spacing: .02em; line-height: 1.7; font-style: italic; }
 .say .after { margin-top: 44px; }
+.set { border: 1px solid var(--line); border-top: 0; text-align: center; padding: 30px 20px 30px; background: var(--bg); }
+.set .kind { font-size: 10.5px; letter-spacing: .3em; color: var(--gold); margin: 0 0 8px; text-transform: uppercase; }
+.set h3 { font-family: var(--serif); font-weight: 500; font-size: 17px; letter-spacing: .08em; margin: 0; }
+.set .p { font-family: var(--serif); font-size: 26px; letter-spacing: .04em; margin: 10px 0 8px; }
+.set .p small { margin-left: 6px; font-family: var(--sans); font-size: 10.5px; letter-spacing: .12em; color: var(--faint); }
+.set .sum { font-size: 13.5px; color: var(--muted); margin: 0; }
+.set .how { font-size: 14.5px; color: var(--text); margin: 14px auto 0; max-width: 44em; }
 .b-note { font-size: 12.5px; color: var(--faint); text-align: center; margin: 34px auto 0; max-width: 46em; }
 .draft { position: fixed; left: 12px; bottom: 12px; z-index: 20; background: #5a2a2a; color: #fff; padding: 6px 12px; font-size: 12px; letter-spacing: .04em; }
 [hidden] { display: none !important; }
@@ -179,6 +186,13 @@
       <div class="ed" data-ed="android"><div class="pic"><img src="img/silver_45.jpg" alt=""></div><div class="kind">Android</div><h3><span class="ja">Android 版</span><span class="en">Android edition</span></h3><div class="tag"><span class="ja">360 度の回転・拡大</span><span class="en">Turn it through 360°, zoom in</span></div><div class="p"><span data-price="phone"></span></div><a class="go" data-store="android" href="#">Google Play</a></div>
       <div class="ed" data-ed="pc"><div class="pic"><img src="img/gold_45.jpg" alt=""></div><div class="kind">Windows PC</div><h3><span class="ja">パソコン版<br>番号入り</span><span class="en">PC edition<br>numbered</span></h3><div class="tag"><span class="ja">360 度の回転・拡大</span><span class="en">Turn it through 360°, zoom in</span></div><div class="p"><span data-price="pc"></span></div><a class="go" data-store="pc" href="#"><span class="ja">購入する</span><span class="en">Purchase</span></a></div>
     </div>
+    <div class="set reveal">
+      <div class="kind"><span class="ja">セット</span><span class="en">Set</span></div>
+      <h3><span class="ja">3 点セット</span><span class="en">Three-piece set</span></h3>
+      <div class="p"><span class="ja">25,000<small>円（税込）</small></span><span class="en">25,000<small>JPY, tax incl.</small></span></div>
+      <p class="sum"><span class="ja">ウォッチ版 3,000 円 ＋ スマートフォン版 10,000 円 ＋ パソコン版 12,000 円（通常 15,000 円）</span><span class="en">Watch edition 3,000 + phone edition 10,000 + PC edition 12,000 (regularly 15,000)</span></p>
+      <p class="how"><span class="ja">スマートフォン版とウォッチ版をお持ちの方には、パソコン版を 12,000 円（税込）でご案内します。</span><span class="en">Owners of the phone and watch editions may purchase the PC edition at JPY 12,000 (tax included).</span></p>
+    </div>
     <div class="wnote reveal">
       <h3><span class="ja">※ ウォッチ版（Apple Watch・Android のスマートウォッチ）について</span><span class="en">* About the watch editions (Apple Watch and Android smartwatches)</span></h3>
       <ul>
@@ -199,7 +213,6 @@
         <li><span class="ja">対応：iOS 16.4 以降／Android 8.0 以降／Windows のブラウザー（Chrome・Edge）。</span><span class="en">Requires iOS 16.4 or later, Android 8.0 or later, or a Windows browser (Chrome or Edge).</span></li>
       </ul>
     </div>
-    <p class="b-note"><span class="ja">スマートフォン版とウォッチ版をお持ちの方には、パソコン版を 12,000 円（税込）でご案内します。</span><span class="en">Owners of the phone and watch editions may purchase the PC edition at JPY 12,000.</span></p>
   </div>
 </section>
 
