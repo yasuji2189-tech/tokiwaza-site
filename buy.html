@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ja" data-lang="ja" data-title-ja="ご購入 — {brand}" data-title-en="Purchase — {brand}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="時技 TOKIWAZA のご購入。iPhone・Android・Apple Watch・Android のスマートウォッチ・パソコン。">
+<title>ご購入 — TOKIWAZA</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+/* ---- purchase page (draft 2026-12-05, second design) ---- */
+.b-hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+.b-hero::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(46% 60% at 22% 50%, rgba(201,179,126,.07), transparent 72%); }
+.b-grid { position: relative; max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; gap: clamp(24px, 4vw, 56px); min-height: min(calc(100vh - 64px), 860px); }
+.b-copy { padding: 40px 0; }
+.b-copy h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(23px, 2.75vw, 37px); line-height: 1.6; letter-spacing: .07em; margin: 0 0 18px; white-space: nowrap; }
+[data-lang="en"] .b-copy h1 { letter-spacing: .02em; line-height: 1.3; }
+.b-copy .lead { color: var(--muted); max-width: 30em; margin: 0 0 30px; }
+.b-media { position: relative; }
+.b-media video, .b-media img { width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block; background: var(--bg); }
+.b-hero { background: #27282c; padding: 0; }
+.b-media::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 60px 30px var(--bg); }
+
+/* the offer for this device */
+.offer { border-top: 1px solid var(--line-strong); padding-top: 22px; max-width: 30em; }
+.offer .for { font-size: 11px; letter-spacing: .34em; color: var(--gold); text-transform: uppercase; margin: 0 0 12px; }
+.offer .name { font-family: var(--serif); font-size: clamp(20px, 2.2vw, 26px); letter-spacing: .1em; margin: 0; }
+.offer .price { font-family: var(--serif); font-size: clamp(30px, 3.6vw, 44px); letter-spacing: .04em; margin: 6px 0 4px; line-height: 1.3; }
+.offer .price small { font-family: var(--sans); font-size: 12px; letter-spacing: .14em; color: var(--muted); margin-left: 10px; }
+.offer .fine { font-size: 12.5px; color: var(--muted); margin: 14px 0 0; line-height: 1.9; }
+.gold-btn { display: inline-flex; align-items: center; justify-content: center; gap: 16px; margin-top: 22px; min-width: min(330px, 100%); padding: 17px 34px;
+  border: 1px solid var(--gold); color: var(--gold); font-size: 13px; letter-spacing: .3em; background: linear-gradient(180deg, rgba(201,179,126,.10), rgba(201,179,126,.02)); transition: background .35s, color .35s, letter-spacing .35s; }
+.gold-btn::after { content: ""; width: 26px; height: 1px; background: currentColor; transition: width .35s; }
+.gold-btn:hover { background: var(--gold); color: #1b1c1f; border-color: var(--gold); }
+.gold-btn:hover::after { width: 40px; }
+.gold-btn[aria-disabled="true"] { opacity: .55; pointer-events: none; }
+
+/* ornament */
+.orn { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 0 auto 22px; color: var(--gold); }
+.orn::before, .orn::after { content: ""; width: 64px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+.orn::after { transform: scaleX(-1); }
+.orn i { width: 7px; height: 7px; border: 1px solid var(--gold); transform: rotate(45deg); display: block; }
+
+/* editions */
+.b-sec { padding: clamp(64px, 9vw, 120px) 0; }
+.b-sec.deep { background: var(--bg-deep); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.b-head { text-align: center; margin-bottom: clamp(36px, 5vw, 64px); }
+.b-head h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(22px, 2.6vw, 32px); letter-spacing: .14em; margin: 0; }
+.b-head p { color: var(--muted); margin: 14px auto 0; max-width: 34em; }
+.eds { display: grid; grid-template-columns: repeat(5, 1fr); border: 1px solid var(--line); }
+.ed { padding: 0 0 28px; border-right: 1px solid var(--line); display: flex; flex-direction: column; text-align: center; background: var(--bg); transition: background .4s; }
+.ed:last-child { border-right: 0; }
+.ed:hover { background: var(--panel); }
+.ed .pic { aspect-ratio: 1/1; overflow: hidden; }
+.ed .pic img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2,.6,.2,1); }
+.ed:hover .pic img { transform: scale(1.05); }
+.ed .kind { font-size: 10.5px; letter-spacing: .3em; color: var(--gold); margin: 22px 12px 8px; text-transform: uppercase; }
+.ed h3 { font-family: var(--serif); font-weight: 500; font-size: 17px; letter-spacing: .08em; margin: 0 12px; line-height: 1.6; min-height: 3.2em; display: flex; align-items: center; justify-content: center; }
+.ed .p { font-family: var(--serif); font-size: 21px; letter-spacing: .04em; margin: 10px 0 2px; }
+.ed .p { white-space: nowrap; }
+.ed .p small { display: inline; margin-left: 6px; font-family: var(--sans); font-size: 10.5px; letter-spacing: .12em; color: var(--faint); }
+.ed .go { margin: 18px auto 0; font-size: 11.5px; letter-spacing: .26em; color: var(--text); border-bottom: 1px solid var(--gold); padding-bottom: 5px; }
+.ed .go:hover { color: var(--gold); }
+.ed .go[aria-disabled="true"] { color: var(--faint); border-color: var(--line); pointer-events: none; }
+.ed .tag { font-size: 11px; letter-spacing: .08em; color: var(--faint); margin: 6px 10px 0; min-height: 1.9em; }
+.wnote { margin: 34px auto 0; max-width: 760px; border: 1px solid var(--line); padding: 24px 28px; background: var(--bg-deep); }
+.wnote h3 { font-family: var(--serif); font-weight: 500; font-size: 15.5px; letter-spacing: .06em; margin: 0 0 12px; color: var(--text); }
+.wnote ul { margin: 0; padding: 0; list-style: none; }
+.wnote li { position: relative; padding-left: 18px; color: var(--muted); font-size: 13.5px; line-height: 1.95; }
+.wnote li::before { content: ""; position: absolute; left: 2px; top: .95em; width: 6px; height: 1px; background: var(--gold); }
+.ed.here { background: linear-gradient(180deg, rgba(201,179,126,.09), transparent 60%); }
+.ed .kind .here-tag { letter-spacing: .12em; }
+
+/* three points */
+.pts { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(28px, 6vw, 88px); align-items: center; }
+.pts .tall { aspect-ratio: 9/14; overflow: hidden; border: 1px solid var(--line); }
+.pts .tall img { width: 100%; height: 100%; object-fit: cover; }
+.pt { display: grid; grid-template-columns: 64px 1fr; gap: 6px 20px; padding: 26px 0; border-bottom: 1px solid var(--line); }
+.pt:first-of-type { border-top: 1px solid var(--line); }
+.pt .no { font-family: var(--serif); font-size: 30px; color: var(--gold); line-height: 1.2; letter-spacing: .04em; }
+.pt h3 { font-family: var(--serif); font-weight: 500; font-size: 19px; letter-spacing: .08em; margin: 0 0 6px; }
+.pt p { margin: 0; color: var(--muted); }
+
+/* the line */
+.say { text-align: center; }
+.say blockquote { font-family: var(--serif); font-size: clamp(19px, 2.4vw, 28px); line-height: 2.1; letter-spacing: .1em; margin: 0 auto; max-width: 26em; }
+[data-lang="en"] .say blockquote { letter-spacing: .02em; line-height: 1.7; font-style: italic; }
+.say .after { margin-top: 44px; }
+.b-note { font-size: 12.5px; color: var(--faint); text-align: center; margin: 34px auto 0; max-width: 46em; }
+.draft { position: fixed; left: 12px; bottom: 12px; z-index: 20; background: #5a2a2a; color: #fff; padding: 6px 12px; font-size: 12px; letter-spacing: .04em; }
+[hidden] { display: none !important; }
+@media (max-width: 980px) {
+  .b-grid { grid-template-columns: 1fr; min-height: 0; max-height: none; gap: 0; }
+  .b-media { order: -1; max-width: 520px; margin: 0 auto; width: 100%; }
+  .b-copy { padding: 8px 0 56px; }
+  .eds { grid-template-columns: 1fr 1fr; }
+  .ed { border-bottom: 1px solid var(--line); }
+  .ed:nth-child(2n) { border-right: 0; }
+  .ed:last-child { grid-column: 1 / -1; border-bottom: 0; }
+  .ed:last-child .pic { aspect-ratio: 2/1; }
+  .pts { grid-template-columns: 1fr; }
+  .pts .tall { aspect-ratio: 4/3; }
+}
+@media (max-width: 560px) {
+  .say blockquote { font-size: 17px; letter-spacing: .05em; line-height: 2.2; }
+  .ed h3 { font-size: 15.5px; }
+  .draft { font-size: 10px; padding: 4px 8px; }
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="bar">
+    <a class="logo" href="index.html"><span class="mark" data-fill="brand"></span><span class="sub" data-fill="brand-ja"></span></a>
+    <nav class="nav" aria-label="main"><a href="index.html"><span class="ja">トップ</span><span class="en">Home</span></a><a href="products.html"><span class="ja">製品</span><span class="en">Products</span></a><a href="company.html"><span class="ja">会社情報</span><span class="en">Company</span></a><a href="contact.html"><span class="ja">お問い合わせ</span><span class="en">Contact</span></a></nav>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-set-lang="ja">JP</button><button type="button" data-set-lang="en">EN</button></div>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main>
+
+<!-- ============ hero: the watch, and the one offer for this device ============ -->
+<section class="b-hero">
+  <div class="b-grid">
+    <div class="b-copy">
+      <p class="eyebrow"><span class="ja">ご購入</span><span class="en">Purchase</span></p>
+      <h1><span class="ja">歯車ひとつひとつから、<br>こだわりました。</span><span class="en">Crafted with care,<br>down to every single wheel.</span></h1>
+      <p class="lead"><span class="ja">かごは一分で一回転。歯車は歯の数のとおりに噛み合い、いまの時刻を刻みます。画面の中の、機械式トゥールビヨン懐中時計。</span><span class="en">The cage turns once a minute. Every wheel meshes by its tooth count and keeps the present time. A mechanical tourbillon pocket watch, built inside the screen.</span></p>
+
+      <!-- before launch -->
+      <div class="offer" id="before" hidden>
+        <p class="for"><span class="ja">まもなく発売</span><span class="en">Coming soon</span></p>
+        <p class="name"><span class="ja">発売の日に、メールで一度だけお知らせします。</span><span class="en">One email, on the day it goes on sale.</span></p>
+        <a class="gold-btn" id="notify" href="#"><span class="ja">発売のお知らせを受け取る</span><span class="en">Notify me at launch</span></a>
+        <p class="fine"><span class="ja">メールアドレスだけで登録できます。ほかの目的には使いません。</span><span class="en">Only your email address. It is used for nothing else.</span></p>
+      </div>
+
+      <!-- after launch: the offer for the device in hand -->
+      <div class="offer" id="after" hidden>
+        <p class="for"><span class="ja">この端末で</span><span class="en">For this device</span></p>
+        <div data-for="ios" hidden>
+          <p class="name"><span class="ja">iPhone 版</span><span class="en">iPhone edition</span></p>
+          <p class="price"><span data-price="phone"></span></p>
+          <a class="gold-btn" data-store="ios" href="#"><span class="ja">App Store で購入</span><span class="en">Buy on the App Store</span></a>
+        </div>
+        <div data-for="android" hidden>
+          <p class="name"><span class="ja">Android 版</span><span class="en">Android edition</span></p>
+          <p class="price"><span data-price="phone"></span></p>
+          <a class="gold-btn" data-store="android" href="#"><span class="ja">Google Play で購入</span><span class="en">Buy on Google Play</span></a>
+        </div>
+        <div data-for="pc" hidden>
+          <p class="name"><span class="ja">パソコン版　一本ごとの番号入り</span><span class="en">PC edition, individually numbered</span></p>
+          <p class="price"><span data-price="pc"></span></p>
+          <a class="gold-btn" data-store="pc" href="#"><span class="ja">パソコン版を購入</span><span class="en">Buy the PC edition</span></a>
+          <p class="fine"><span class="ja">カード・Apple Pay・Google Pay。お支払いの直後に、ダウンロードのご案内が届きます。</span><span class="en">Card, Apple Pay or Google Pay. Your download arrives right after payment.</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="b-media">
+      <video class="motion" autoplay muted loop playsinline poster="img/watch_motion_hd_poster.jpg" aria-label="TOKIWAZA">
+        <source src="img/watch_motion_hd.webm" type="video/webm"><source src="img/watch_motion_hd.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+<!-- ============ five editions ============ -->
+<section class="b-sec" id="editions">
+  <div class="wrap">
+    <div class="b-head reveal">
+      <div class="orn"><i></i></div>
+      <h2><span class="ja">五つのかたち</span><span class="en">Five editions</span></h2>
+      <p><span class="ja">手のひらで、手首で、机の上で。お使いの機器に合わせてお選びください。</span><span class="en">In the palm, on the wrist, on the desk. Choose the one for your device.</span></p>
+    </div>
+    <div class="eds reveal">
+      <div class="ed" data-ed="watch"><div class="pic"><img src="img/tourbillon_motion_poster.jpg" alt=""></div><div class="kind">Apple Watch</div><h3><span class="ja">Apple Watch 版</span><span class="en">Apple Watch edition</span></h3><div class="tag"><span class="ja">正面の表示のみ ※</span><span class="en">Front view only *</span></div><div class="p"><span data-price="watch"></span></div><a class="go" data-store="watch" href="#">App Store</a></div>
+      <div class="ed" data-ed="wear"><div class="pic"><img src="img/gold_front.jpg" alt=""></div><div class="kind">Wear OS</div><h3><span class="ja">スマートウォッチ版<br>（Android）</span><span class="en">Smartwatch edition<br>(Android)</span></h3><div class="tag"><span class="ja">正面の表示のみ ※</span><span class="en">Front view only *</span></div><div class="p"><span data-price="watch"></span></div><a class="go" data-store="wear" href="#">Google Play</a></div>
+      <div class="ed" data-ed="ios"><div class="pic"><img src="img/silver_front.jpg" alt=""></div><div class="kind">iPhone</div><h3><span class="ja">iPhone 版</span><span class="en">iPhone edition</span></h3><div class="tag"><span class="ja">360 度の回転・拡大</span><span class="en">Turn it through 360°, zoom in</span></div><div class="p"><span data-price="phone"></span></div><a class="go" data-store="ios" href="#">App Store</a></div>
+      <div class="ed" data-ed="android"><div class="pic"><img src="img/silver_45.jpg" alt=""></div><div class="kind">Android</div><h3><span class="ja">Android 版</span><span class="en">Android edition</span></h3><div class="tag"><span class="ja">360 度の回転・拡大</span><span class="en">Turn it through 360°, zoom in</span></div><div class="p"><span data-price="phone"></span></div><a class="go" data-store="android" href="#">Google Play</a></div>
+      <div class="ed" data-ed="pc"><div class="pic"><img src="img/gold_45.jpg" alt=""></div><div class="kind">Windows PC</div><h3><span class="ja">パソコン版<br>番号入り</span><span class="en">PC edition<br>numbered</span></h3><div class="tag"><span class="ja">360 度の回転・拡大</span><span class="en">Turn it through 360°, zoom in</span></div><div class="p"><span data-price="pc"></span></div><a class="go" data-store="pc" href="#"><span class="ja">購入する</span><span class="en">Purchase</span></a></div>
+    </div>
+    <div class="wnote reveal">
+      <h3><span class="ja">※ ウォッチ版（Apple Watch・Android のスマートウォッチ）について</span><span class="en">* About the watch editions (Apple Watch and Android smartwatches)</span></h3>
+      <ul>
+        <li><span class="ja">正面からの表示だけです。360 度の回転や拡大はできません。</span><span class="en">They show the front view only. You cannot turn the watch through 360° or zoom in.</span></li>
+        <li><span class="ja">リューズで巻く・針を合わせるといった操作はできません。</span><span class="en">Winding and setting by the crown are not available.</span></li>
+        <li><span class="ja">ロゴとシリアル番号は入りません。</span><span class="en">The logo and the serial number are not included.</span></li>
+        <li><span class="ja">小さな画面に合わせているため、絵の細かさはスマートフォン版・パソコン版より控えめです。</span><span class="en">Made for a small screen, so the picture is less detailed than on the phone and PC editions.</span></li>
+        <li><span class="ja">あらかじめ描いた絵を、いまの時刻に合わせて表示する方式です。針はいまの時刻を指し、トゥールビヨンのかごは一分で一回転します。</span><span class="en">They play pre-rendered pictures in step with the present time: the hands show the time now, and the tourbillon cage turns once a minute.</span></li>
+        <li><span class="ja">Apple Watch では、アプリを開いてご覧いただきます。</span><span class="en">On Apple Watch, you open the app to see it.</span></li>
+      </ul>
+    </div>
+    <div class="wnote reveal">
+      <h3><span class="ja">スマートフォン版・パソコン版の動作について</span><span class="en">About performance on phones and PCs</span></h3>
+      <ul>
+        <li><span class="ja">時計を立体のまま、その場で描いて動かします。そのため、機種の処理性能によって動きのなめらかさが変わります。</span><span class="en">The watch is drawn in 3D as it runs, so how smoothly it moves depends on the processing power of your device.</span></li>
+        <li><span class="ja">数年以上前の機種や、処理性能の低い機種では、読み込みに時間がかかり、動きがなめらかにならない場合があります。表示できない場合もあります。</span><span class="en">On devices several years old, or with modest processors, loading takes longer and the motion may not be smooth. On some devices the watch may not be shown.</span></li>
+        <li><span class="ja">おすすめの機種：iPhone 13 以降、Android は 2021 年以降の上位機種。</span><span class="en">Recommended: iPhone 13 or later; on Android, a high-end model from 2021 or later.</span></li>
+        <li><span class="ja">対応：iOS 16.4 以降／Android 8.0 以降／Windows のブラウザー（Chrome・Edge）。</span><span class="en">Requires iOS 16.4 or later, Android 8.0 or later, or a Windows browser (Chrome or Edge).</span></li>
+      </ul>
+    </div>
+    <p class="b-note"><span class="ja">スマートフォン版とウォッチ版をお持ちの方には、パソコン版を 12,000 円（税込）でご案内します。</span><span class="en">Owners of the phone and watch editions may purchase the PC edition at JPY 12,000.</span></p>
+  </div>
+</section>
+
+<!-- ============ three points ============ -->
+<section class="b-sec deep">
+  <div class="wrap">
+    <div class="pts">
+      <div class="tall reveal"><img src="img/closeup_tourbillon.jpg" alt=""></div>
+      <div class="reveal">
+        <p class="eyebrow"><span class="ja">この時計について</span><span class="en">About the watch</span></p>
+        <div class="pt"><div class="no">01</div><div><h3><span class="ja">一分で一回転するかご</span><span class="en">A cage that turns once a minute</span></h3><p><span class="ja">脱進機ごと回り続けるトゥールビヨン。早回しではなく、いまの時刻のまま動きます。</span><span class="en">A tourbillon that carries its whole escapement round. Not sped up: it runs at the present time.</span></p></div></div>
+        <div class="pt"><div class="no">02</div><div><h3><span class="ja">歯の数のとおりに</span><span class="en">True to every tooth count</span></h3><p><span class="ja">香箱から脱進機、針、日付まで。歯車は一枚ずつ、歯の数のとおりに噛み合って回ります。</span><span class="en">From the barrel to the escapement, the hands and the date, each wheel meshes and turns as its tooth count dictates.</span></p></div></div>
+        <div class="pt"><div class="no">03</div><div><h3><span class="ja">リューズで巻き、針を合わせる</span><span class="en">Wind it, set it, by the crown</span></h3><p><span class="ja">ぜんまいはリューズで巻けます。裏ぶたには一匹の蝶と、一本ごとの番号。</span><span class="en">The mainspring is wound by the crown. On the case back, a single butterfly and a number for each piece.</span></p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ the line ============ -->
+<section class="b-sec say">
+  <div class="wrap reveal">
+    <div class="orn"><i></i></div>
+    <blockquote><span class="ja">亡き父が買えなかったトゥールビヨンを、<br>原理まで本物のまま、画面の中に作った。</span><span class="en">The tourbillon my late father never came to own,<br>built inside the screen, true to its principles.</span></blockquote>
+    <div class="after"><a class="gold-btn" href="#editions" id="again"><span class="ja">お求めはこちら</span><span class="en">Purchase</span></a></div>
+    <p class="b-note"><span class="ja">画面の中で動く 3D の作品です。実物の時計ではありません。ケース・宝石の素材は 3D による表現です。</span><span class="en">A 3D work that runs on your screen, not a physical watch. Case and gem materials are 3D renderings.</span> <a href="tokushoho.html"><span class="ja">特定商取引法に基づく表示</span><span class="en">Legal notice</span></a></p>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="index.html"><span class="mark" data-fill="brand"></span></a>
+        <p style="margin-top:14px"><span class="ja">実時刻で動く、3D のトゥールビヨン懐中時計。</span><span class="en">A 3D tourbillon pocket watch that keeps real time.</span></p>
+        <p><span class="ja">運営</span><span class="en">Operated by</span>：<span class="ja" data-fill="company"></span><span class="en" data-fill="company-en"></span></p>
+      </div>
+      <ul>
+        <li><a href="index.html"><span class="ja">トップ</span><span class="en">Home</span></a></li>
+        <li><a href="products.html"><span class="ja">製品</span><span class="en">Products</span></a></li>
+        <li><a href="company.html"><span class="ja">会社情報</span><span class="en">Company</span></a></li>
+        <li><a href="contact.html"><span class="ja">お問い合わせ</span><span class="en">Contact</span></a></li>
+      </ul>
+      <ul>
+        <li><a href="privacy.html"><span class="ja">プライバシーポリシー</span><span class="en">Privacy Policy</span></a></li>
+        <li><a href="tokushoho.html"><span class="ja">特定商取引法に基づく表示</span><span class="en">Legal Notice (Japan SCTA)</span></a></li>
+      </ul>
+    </div>
+    <div class="copy">&copy; <span data-fill="year"></span> <span class="ja" data-fill="company"></span><span class="en" data-fill="company-en"></span></div>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+<script>
+/* =====================================================================
+   発売の日に変えるのはここだけ / the only place to edit at launch
+   空の文字列 "" の売り場は「準備中」と出て、押せません。
+   ===================================================================== */
+var BUY = {
+  launched: false,                 // false = 発売前の表示（お知らせの受付だけ）
+  notify:  "https://forms.gle/qVnJFUpxuD1kvqK38",                     // 発売のお知らせの受付フォームの URL
+  ios:     "",                     // App Store の製品ページ
+  android: "",                     // Google Play の製品ページ
+  watch:   "",                     // App Store（Apple Watch 版）
+  wear:    "",                     // Google Play（Android のスマートウォッチ版・Wear OS）
+  pc:      "",                     // パソコン版の決済ページ
+  autoJump: true,                  // スマホでは売り場へ自動で移る（1.2 秒後）
+  price: { phone: ["10,000", "10,000"], watch: ["3,000", "3,000"], pc: ["15,000", "15,000"] }
+};
+(function () {
+  var q = function (k) { var m = new RegExp("[?&]" + k + "=([a-z]+)").exec(location.search); return m ? m[1] : null; };
+  var ua = navigator.userAgent || "";
+  var dev = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) ? "ios" : /Android/.test(ua) ? "android" : "pc";
+  var preview = q("state") || q("device");               // 下書きの確認用
+  if (q("device")) dev = q("device");
+  var launched = q("state") ? q("state") === "after" : BUY.launched;
+  var $ = function (s) { return document.querySelectorAll(s); };
+  var show = function (el) { if (el) el.hidden = false; };
+
+  [].forEach.call($("[data-price]"), function (e) { var p = BUY.price[e.getAttribute("data-price")];
+    e.innerHTML = '<span class="ja">' + p[0] + '<small>円（税込）</small></span><span class="en">' + p[1] + '<small>JPY, tax incl.</small></span>'; });
+  [].forEach.call($("[data-store]"), function (a) {
+    var u = launched ? BUY[a.getAttribute("data-store")] : "";
+    if (u) a.href = u; else { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.innerHTML = launched ? '<span class="ja">準備中</span><span class="en">Soon</span>' : '<span class="ja">まもなく</span><span class="en">Coming soon</span>'; }
+  });
+  var here = document.querySelector('[data-ed="' + dev + '"]');
+  if (here) { here.classList.add("here"); here.querySelector(".kind").insertAdjacentHTML("beforeend", '<span class="here-tag ja">　この端末</span><span class="here-tag en"> · this device</span>'); }
+
+  if (!launched) {
+    show(document.getElementById("before"));
+    var n = document.getElementById("notify"), again = document.getElementById("again");
+    if (BUY.notify) { n.href = BUY.notify; again.href = BUY.notify; again.innerHTML = n.innerHTML; } else n.setAttribute("aria-disabled", "true");
+    return;
+  }
+  show(document.getElementById("after")); show(document.querySelector('[data-for="' + dev + '"]'));
+  if (BUY.autoJump && !preview && (dev === "ios" || dev === "android") && BUY[dev]) setTimeout(function () { location.href = BUY[dev]; }, 1200);
+})();
+</script>
+</body>
+</html>
