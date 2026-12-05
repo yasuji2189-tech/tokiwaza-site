@@ -83,6 +83,8 @@ video.motion { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; b
 .feature { padding: 36px 30px 30px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .feature .no { font-family: var(--serif); color: var(--gold); font-size: 13px; letter-spacing: .2em; display: block; margin-bottom: 18px; }
 .feature p { font-size: 14px; margin: 0; }
+.feature.wide { grid-column: 1 / -1; }
+.feature.wide p { max-width: 62em; }
 
 /* ---- split image/text ---- */
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
