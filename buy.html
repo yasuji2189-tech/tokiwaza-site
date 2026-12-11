@@ -272,13 +272,13 @@
    空の文字列 "" の売り場は「準備中」と出て、押せません。
    ===================================================================== */
 var BUY = {
-  launched: false,                 // false = 発売前の表示（お知らせの受付だけ）
+  launched: true,                 // false = 発売前の表示（お知らせの受付だけ）
   notify:  "https://forms.gle/qVnJFUpxuD1kvqK38",                     // 発売のお知らせの受付フォームの URL
   ios:     "",                     // App Store の製品ページ
   android: "",                     // Google Play の製品ページ
   watch:   "",                     // App Store（Apple Watch 版）
   wear:    "",                     // Google Play（Android のスマートウォッチ版・Wear OS）
-  pc:      "",                     // パソコン版の決済ページ
+  pc:      "https://buy.stripe.com/9B614nei65J75sp7wL38400",                     // パソコン版の決済ページ
   autoJump: true,                  // スマホでは売り場へ自動で移る（1.2 秒後）
   price: { phone: ["10,000", "10,000"], watch: ["3,000", "3,000"], pc: ["15,000", "15,000"] }
 };
@@ -301,10 +301,10 @@ var BUY = {
   var here = document.querySelector('[data-ed="' + dev + '"]');
   if (here) { here.classList.add("here"); here.querySelector(".kind").insertAdjacentHTML("beforeend", '<span class="here-tag ja">　この端末</span><span class="here-tag en"> · this device</span>'); }
 
-  if (!launched) {
+  if (!launched || !BUY[dev]) {
     show(document.getElementById("before"));
     var n = document.getElementById("notify"), again = document.getElementById("again");
-    if (BUY.notify) { n.href = BUY.notify; again.href = BUY.notify; again.innerHTML = n.innerHTML; } else n.setAttribute("aria-disabled", "true");
+    if (BUY.notify) { n.href = BUY.notify; if (!launched) { again.href = BUY.notify; again.innerHTML = n.innerHTML; } } else n.setAttribute("aria-disabled", "true");
     return;
   }
   show(document.getElementById("after")); show(document.querySelector('[data-for="' + dev + '"]'));
