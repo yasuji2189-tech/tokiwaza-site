@@ -28,6 +28,15 @@
 .offer .price { font-family: var(--serif); font-size: clamp(30px, 3.6vw, 44px); letter-spacing: .04em; margin: 6px 0 4px; line-height: 1.3; }
 .offer .price small { font-family: var(--sans); font-size: 12px; letter-spacing: .14em; color: var(--muted); margin-left: 10px; }
 .offer .fine { font-size: 12.5px; color: var(--muted); margin: 14px 0 0; line-height: 1.9; }
+.opt { margin: 26px 0 0; padding: 22px 0 0; border-top: 1px solid rgba(212,175,55,.28); }
+.opt .optname { font-size: 13px; letter-spacing: .2em; color: var(--gold); margin: 0; }
+.opt .price.small { font-size: clamp(22px, 2.4vw, 28px); }
+.opt .gold-btn { margin-top: 16px; }
+.opt .fine { margin-top: 6px; }
+.kitlang { margin: 14px 0 0; }
+.kitlang label { display: block; font-size: 12.5px; letter-spacing: .08em; color: var(--muted); margin: 0 0 6px; }
+.kitlang select { min-width: min(330px, 100%); padding: 11px 14px; font-size: 16px; color: inherit; background: transparent; border: 1px solid var(--gold); border-radius: 2px; font-family: inherit; }
+.kitlang select option { color: #1b1c1f; background: #fff; }
 .gold-btn { display: inline-flex; align-items: center; justify-content: center; gap: 16px; margin-top: 22px; min-width: min(330px, 100%); padding: 17px 34px;
   border: 1px solid var(--gold); color: var(--gold); font-size: 13px; letter-spacing: .3em; background: linear-gradient(180deg, rgba(201,179,126,.10), rgba(201,179,126,.02)); transition: background .35s, color .35s, letter-spacing .35s; }
 .gold-btn::after { content: ""; width: 26px; height: 1px; background: currentColor; transition: width .35s; }
@@ -157,9 +166,35 @@
         </div>
         <div data-for="pc" hidden>
           <p class="name"><span class="ja">パソコン版　一本ごとの番号入り</span><span class="en">PC edition, individually numbered</span></p>
-          <p class="price"><span data-price="pc"></span></p>
-          <a class="gold-btn" data-store="pc" href="#"><span class="ja">パソコン版を購入</span><span class="en">Buy the PC edition</span></a>
-          <p class="fine"><span class="ja">カード・Apple Pay・Google Pay。お支払いの直後に、ダウンロードのご案内が届きます。</span><span class="en">Card, Apple Pay or Google Pay. Your download arrives right after payment.</span></p>
+          <!-- 12-20 (owner): the finished watch 10,000 / with the hand-assembly kit 15,000 / the kit added later 5,000 -->
+          <div class="opt">
+            <p class="optname"><span class="ja">完成版</span><span class="en">Finished watch</span></p>
+            <p class="price"><span data-price="pc"></span></p>
+            <p class="fine"><span class="ja">組み上がった時計を、すぐにお楽しみいただけます。</span><span class="en">The assembled watch, ready to enjoy at once.</span></p>
+            <a class="gold-btn" data-store="pc" href="#"><span class="ja">完成版を購入</span><span class="en">Buy the finished watch</span></a>
+          </div>
+          <div class="opt">
+            <p class="optname"><span class="ja">手作りキット付き</span><span class="en">With the hand-assembly kit</span></p>
+            <p class="price"><span data-price="pckit"></span></p>
+            <p class="fine"><span class="ja">この時計を、部品からご自分の手で組み立てる 3 日間のキットと、完成版のセットです。画面の説明と語りの声に沿って、マウスで部品を選び、向きを合わせ、ねじを締めていきます。目安は 1 日 1 時間〜1 時間半ほど（個人差があります）。</span><span class="en">The finished watch together with a three-day kit in which you assemble this watch yourself, part by part. Following the on-screen instructions and the narration, you pick each part with the mouse, set its direction and tighten the screws. Allow about an hour to an hour and a half a day (this varies from person to person).</span></p>
+            <div class="kitlang">
+              <label for="kitLang"><span class="ja">キットの言語</span><span class="en">Language of the kit</span></label>
+              <select id="kitLang" data-kitlang><option value="ja">日本語</option><option value="en">English</option><option value="es">Español</option><option value="pt">Português</option><option value="zh">繁體中文</option><option value="ar">العربية</option></select>
+              <p class="fine"><span class="ja">キットの説明・字幕・語りの声が、選んだ言語になります。日本語にも切り替えられます。</span><span class="en">The kit’s instructions, subtitles and narration come in the language you choose. Japanese is always included as well.</span></p>
+            </div>
+            <a class="gold-btn" data-store="pckit" href="#"><span class="ja">キット付きを購入</span><span class="en">Buy with the kit</span></a>
+          </div>
+          <div class="opt optsmall">
+            <p class="optname"><span class="ja">すでに完成版をお持ちの方</span><span class="en">Already own the finished watch?</span></p>
+            <p class="price small"><span data-price="pcaddon"></span></p>
+            <p class="fine"><span class="ja">手作りキットだけを追加できます。お支払いの画面で、お持ちの時計の番号（例：FIWSHI-5101）をご入力ください。同じ番号のキットを用意し、お支払いから 24 時間以内にメールでご案内します。</span><span class="en">You can add the kit alone. On the payment page, enter the number of your watch (for example FIWSHI-5101). We prepare the kit with the same number and send the download instructions by email within 24 hours of payment.</span></p>
+            <div class="kitlang">
+              <label for="kitLang2"><span class="ja">キットの言語</span><span class="en">Language of the kit</span></label>
+              <select id="kitLang2" data-kitlang><option value="ja">日本語</option><option value="en">English</option><option value="es">Español</option><option value="pt">Português</option><option value="zh">繁體中文</option><option value="ar">العربية</option></select>
+            </div>
+            <a class="gold-btn" data-store="pcaddon" href="#"><span class="ja">キットを追加で購入</span><span class="en">Add the kit</span></a>
+          </div>
+          <p class="fine"><span class="ja">カード・Apple Pay・Google Pay。完成版とキット付きは、お支払いの直後にダウンロードのご案内が届きます。キット付きのダウンロードは約 320 MB です。</span><span class="en">Card, Apple Pay or Google Pay. For the finished watch and the watch with the kit, your download arrives right after payment. The download with the kit is about 320 MB.</span></p>
         </div>
       </div>
     </div>
@@ -190,8 +225,8 @@
       <div class="kind"><span class="ja">セット</span><span class="en">Set</span></div>
       <h3><span class="ja">3 点セット</span><span class="en">Three-piece set</span></h3>
       <div class="p"><span class="ja">20,000<small>円（税込）</small></span><span class="en">20,000<small>JPY, tax incl.</small></span></div>
-      <p class="sum"><span class="ja">ウォッチ版 3,000 円 ＋ スマートフォン版 10,000 円 ＋ パソコン版 7,000 円（通常 10,000 円）</span><span class="en">Watch edition 3,000 + phone edition 10,000 + PC edition 7,000 (regularly 10,000)</span></p>
-      <p class="how"><span class="ja">スマートフォン版とウォッチ版をお持ちの方は、パソコン版を 3,000 円引きの 7,000 円（税込）でお求めいただけます。2 つのアプリに表示される「合言葉」の前半（スマートフォン版の最初の画面）と後半（ウォッチ版の長押しの画面）をつなげて、パソコン版のお支払い画面の「プロモーションコード」の欄にご入力ください。</span><span class="en">Owners of the phone and watch editions may purchase the PC edition at JPY 7,000 (tax included), JPY 3,000 off. Join the two halves of the passphrase shown in the apps (the first half on the phone edition’s opening screen, the second half on the watch edition’s long-press screen) and enter it in the “promotion code” field on the PC edition’s payment page.</span></p>
+      <p class="sum"><span class="ja">ウォッチ版 3,000 円 ＋ スマートフォン版 10,000 円 ＋ パソコン版 完成版 7,000 円（通常 10,000 円）。手作りキットは、あとから 5,000 円で追加できます。</span><span class="en">Watch edition 3,000 + phone edition 10,000 + PC finished watch 7,000 (regularly 10,000). The hand-assembly kit can be added later for 5,000.</span></p>
+      <p class="how"><span class="ja">スマートフォン版とウォッチ版をお持ちの方は、パソコン版の完成版を 3,000 円引きの 7,000 円（税込）でお求めいただけます。2 つのアプリに表示される「合言葉」の前半（スマートフォン版の最初の画面）と後半（ウォッチ版の長押しの画面）をつなげて、完成版のお支払い画面の「プロモーションコード」の欄にご入力ください。</span><span class="en">Owners of the phone and watch editions may purchase the finished PC watch at JPY 7,000 (tax included), JPY 3,000 off. Join the two halves of the passphrase shown in the apps (the first half on the phone edition’s opening screen, the second half on the watch edition’s long-press screen) and enter it in the “promotion code” field on the finished watch’s payment page.</span></p>
     </div>
     <div class="wnote reveal">
       <h3><span class="ja">※ ウォッチ版（Apple Watch・Android のスマートウォッチ）について</span><span class="en">* About the watch editions (Apple Watch and Android smartwatches)</span></h3>
@@ -278,9 +313,11 @@ var BUY = {
   android: "",                     // Google Play の製品ページ
   watch:   "",                     // App Store（Apple Watch 版）
   wear:    "",                     // Google Play（Android のスマートウォッチ版・Wear OS）
-  pc:      "https://buy.stripe.com/9B614nei65J75sp7wL38400",                     // パソコン版の決済ページ
+  pc:      "https://buy.stripe.com/9B614nei65J75sp7wL38400",
+  pckit:   "https://buy.stripe.com/6oUeVd5LAefD085eZd38402",                     // パソコン版 手作りキット付き（15,000 円）
+  pcaddon: "https://buy.stripe.com/6oUeVdc9Y5J71c96sH38403",                     // 手作りキットの追加（5,000 円、時計の番号を入力）                     // パソコン版の決済ページ
   autoJump: true,                  // スマホでは売り場へ自動で移る（1.2 秒後）
-  price: { phone: ["10,000", "10,000"], watch: ["3,000", "3,000"], pc: ["10,000", "10,000"] }
+  price: { phone: ["10,000", "10,000"], watch: ["3,000", "3,000"], pc: ["10,000", "10,000"], pckit: ["15,000", "15,000"], pcaddon: ["5,000", "5,000"] }
 };
 (function () {
   var q = function (k) { var m = new RegExp("[?&]" + k + "=([a-z]+)").exec(location.search); return m ? m[1] : null; };
@@ -308,6 +345,17 @@ var BUY = {
     return;
   }
   show(document.getElementById("after")); show(document.querySelector('[data-for="' + dev + '"]'));
+  // 12-20: the kit's language (default = the browser's) travels to Stripe as client_reference_id=kit_<lang> on both kit links
+  var KL = ["ja", "en", "es", "pt", "zh", "ar"], sels = $("[data-kitlang]");
+  if (sels.length) {
+    var nav = ((navigator.languages && navigator.languages[0]) || navigator.language || "ja").toLowerCase().slice(0, 2), saved = null;
+    try { saved = localStorage.getItem("tokiwaza_buy_kitlang"); } catch (e) {}
+    var cur = KL.indexOf(saved) >= 0 ? saved : KL.indexOf(nav) >= 0 ? nav : "en";
+    var apply = function () { [].forEach.call(sels, function (x) { x.value = cur; });
+      ["pckit", "pcaddon"].forEach(function (k) { [].forEach.call($('[data-store="' + k + '"]'), function (a) { if (BUY[k] && a.hasAttribute("href")) a.href = BUY[k] + "?client_reference_id=kit_" + cur; }); });
+      try { localStorage.setItem("tokiwaza_buy_kitlang", cur); } catch (e) {} };
+    [].forEach.call(sels, function (x) { x.addEventListener("change", function () { cur = x.value; apply(); }); }); apply();
+  }
   if (BUY.autoJump && !preview && (dev === "ios" || dev === "android") && BUY[dev]) setTimeout(function () { location.href = BUY[dev]; }, 1200);
 })();
 </script>
