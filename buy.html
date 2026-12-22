@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="時技 TOKIWAZA のご購入。iPhone・Android・Apple Watch・Android のスマートウォッチ・パソコン。">
-<title>ご購入 — TOKIWAZA</title>
-<link rel="stylesheet" href="assets/style.css">
+<title>ご購入 — TOKIWAZA</title><meta property="og:title" content="ご購入 — 時技 TOKIWAZA"><meta property="og:description" content="ウォッチ版・スマートフォン版・パソコン版・手作り版"><meta property="og:image" content="https://tokiwaza.com/v/hero.jpg"><meta property="og:url" content="https://tokiwaza.com/buy"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css?1223n">
 <style>
 /* ---- purchase page (draft 2026-12-05, second design) ---- */
 .b-hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
@@ -122,13 +122,15 @@
   .ed h3 { font-size: 15.5px; }
   .draft { font-size: 10px; padding: 4px 8px; }
 }
-</style>
+.eds{grid-template-columns:repeat(4,1fr)}.ed{border-bottom:0}.ed:nth-child(2n){border-right:1px solid var(--line)}.ed:last-child{grid-column:auto;border-right:0}.ed:last-child .pic{aspect-ratio:1/1}
+.ed .pic video{width:100%;height:100%;object-fit:cover;aspect-ratio:auto}.ed h3{min-height:0;font-size:20px}.ed .kind{margin-top:14px;min-height:1.7em;font-size:12.5px;letter-spacing:.06em}.ed .p{font-size:23px;margin:4px 0 2px}.ed .p small{font-size:13px;color:var(--muted);letter-spacing:.02em}.ed .go{font-size:14.5px;letter-spacing:.03em;margin:14px auto 0}.gold-btn{font-size:15px;letter-spacing:.1em}.offer .fine{font-size:13.5px}.offer .for{font-size:13px;letter-spacing:.1em}.wnote{font-size:14.5px}
+@media(max-width:900px){.eds{grid-template-columns:1fr 1fr}.ed{border-bottom:1px solid var(--line)}.ed:nth-child(2n){border-right:0}}</style>
 </head>
 <body>
 <header class="site-header">
   <div class="bar">
     <a class="logo" href="index.html"><span class="mark" data-fill="brand"></span><span class="sub" data-fill="brand-ja"></span></a>
-    <nav class="nav" aria-label="main"><a href="index.html"><span class="ja">トップ</span><span class="en">Home</span></a><a href="products.html"><span class="ja">製品</span><span class="en">Products</span></a><a href="buy.html" aria-current="page"><span class="ja">ご購入</span><span class="en">Buy</span></a><a href="company.html"><span class="ja">会社情報</span><span class="en">Company</span></a><a href="contact.html"><span class="ja">お問い合わせ</span><span class="en">Contact</span></a></nav>
+    <nav class="nav" aria-label="main"><a href="index.html"><span class="ja">トップ</span><span class="en">Home</span></a><a href="products.html"><span class="ja">製品</span><span class="en">Products</span></a><a href="watch.html"><span class="ja">ウォッチ版</span><span class="en">Watch</span></a><a href="kit.html"><span class="ja">手作り版</span><span class="en">Hand-assembly</span></a><a href="play.html"><span class="ja">ゲーム</span><span class="en">Game</span></a><a href="buy.html" aria-current="page"><span class="ja">ご購入</span><span class="en">Buy</span></a><a href="company.html"><span class="ja">会社情報</span><span class="en">Company</span></a><a href="contact.html"><span class="ja">お問い合わせ</span><span class="en">Contact</span></a></nav>
     <div class="lang" role="group" aria-label="Language"><button type="button" data-set-lang="ja">JP</button><button type="button" data-set-lang="en">EN</button></div>
     <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
@@ -155,17 +157,17 @@
       <div class="offer" id="after" hidden>
         <p class="for"><span class="ja">この端末で</span><span class="en">For this device</span></p>
         <div data-for="ios" hidden>
-          <p class="name"><span class="ja">iPhone 版</span><span class="en">iPhone edition</span></p>
+          <p class="name"><span class="ja">スマートフォン iPhone 版</span><span class="en">Smartphone edition, iPhone</span></p>
           <p class="price"><span data-price="phone"></span></p>
-          <a class="gold-btn" data-store="ios" href="#"><span class="ja">App Store で購入</span><span class="en">Buy on the App Store</span></a>
+          <a class="gold-btn" data-store="ios" href="#"><span class="ja">App Store で購入</span><span class="en">Buy on the App Store</span></a><p class="fine"><span class="ja">アプリの中で、手作りキット（2,000 円）を追加できます。<a href="kit.html?device=ios">手作り版を見る</a></span><span class="en">You can add the hand-assembly kit (JPY 2,000) inside the app. <a href="kit.html?device=ios">See the kit</a></span></p>
         </div>
         <div data-for="android" hidden>
-          <p class="name"><span class="ja">Android 版</span><span class="en">Android edition</span></p>
+          <p class="name"><span class="ja">スマートフォン Android 版</span><span class="en">Smartphone edition, Android</span></p>
           <p class="price"><span data-price="phone"></span></p>
-          <a class="gold-btn" data-store="android" href="#"><span class="ja">Google Play で購入</span><span class="en">Buy on Google Play</span></a>
+          <a class="gold-btn" data-store="android" href="#"><span class="ja">Google Play で購入</span><span class="en">Buy on Google Play</span></a><p class="fine"><span class="ja">アプリの中で、手作りキット（2,000 円）を追加できます。<a href="kit.html?device=android">手作り版を見る</a></span><span class="en">You can add the hand-assembly kit (JPY 2,000) inside the app. <a href="kit.html?device=android">See the kit</a></span></p>
         </div>
         <div data-for="pc" hidden>
-          <p class="name"><span class="ja">パソコン版　一本ごとの番号入り</span><span class="en">PC edition, individually numbered</span></p>
+          <p class="name"><span class="ja">パソコン版（Windows・Mac）　一本ごとの番号入り</span><span class="en">PC edition (Windows, Mac), individually numbered</span></p>
           <!-- 12-20 (owner): the finished watch 10,000 / with the hand-assembly kit 15,000 / the kit added later 5,000 -->
           <div class="opt">
             <p class="optname"><span class="ja">完成版</span><span class="en">Finished watch</span></p>
@@ -211,16 +213,10 @@
   <div class="wrap">
     <div class="b-head reveal">
       <div class="orn"><i></i></div>
-      <h2><span class="ja">五つのかたち</span><span class="en">Five editions</span></h2>
+      <h2><span class="ja">四つの製品</span><span class="en">Four editions</span></h2>
       <p><span class="ja">手のひらで、手首で、机の上で。お使いの機器に合わせてお選びください。</span><span class="en">In the palm, on the wrist, on the desk. Choose the one for your device.</span></p>
     </div>
-    <div class="eds reveal">
-      <div class="ed" data-ed="watch"><div class="pic"><img src="img/card_apple_watch.jpg" alt=""></div><div class="kind">Apple Watch</div><h3><span class="ja">Apple Watch 版</span><span class="en">Apple Watch edition</span></h3><div class="tag"><span class="ja">正面の表示のみ ※</span><span class="en">Front view only *</span></div><div class="p"><span data-price="watch"></span></div><a class="go" data-store="watch" href="#">App Store</a></div>
-      <div class="ed" data-ed="wear"><div class="pic"><img src="img/gold_front.jpg" alt=""></div><div class="kind">Wear OS</div><h3><span class="ja">スマートウォッチ版<br>（Android）</span><span class="en">Smartwatch edition<br>(Android)</span></h3><div class="tag"><span class="ja">正面の表示のみ ※</span><span class="en">Front view only *</span></div><div class="p"><span data-price="watch"></span></div><a class="go" data-store="wear" href="#">Google Play</a></div>
-      <div class="ed" data-ed="ios"><div class="pic"><img src="img/silver_front.jpg" alt=""></div><div class="kind">iPhone</div><h3><span class="ja">iPhone 版</span><span class="en">iPhone edition</span></h3><div class="tag"><span class="ja">360 度の回転・拡大</span><span class="en">Turn it through 360°, zoom in</span></div><div class="p"><span data-price="phone"></span></div><a class="go" data-store="ios" href="#">App Store</a></div>
-      <div class="ed" data-ed="android"><div class="pic"><img src="img/silver_45.jpg" alt=""></div><div class="kind">Android</div><h3><span class="ja">Android 版</span><span class="en">Android edition</span></h3><div class="tag"><span class="ja">360 度の回転・拡大</span><span class="en">Turn it through 360°, zoom in</span></div><div class="p"><span data-price="phone"></span></div><a class="go" data-store="android" href="#">Google Play</a></div>
-      <div class="ed" data-ed="pc"><div class="pic"><img src="img/gold_45.jpg" alt=""></div><div class="kind">Windows PC</div><h3><span class="ja">パソコン版<br>番号入り</span><span class="en">PC edition<br>numbered</span></h3><div class="tag"><span class="ja">360 度の回転・拡大</span><span class="en">Turn it through 360°, zoom in</span></div><div class="p"><span data-price="pc"></span></div><a class="go" data-store="pc" href="#"><span class="ja">購入する</span><span class="en">Purchase</span></a></div>
-    </div>
+    <div class="eds reveal"><div class="ed" data-ed="watch"><div class="pic"><video class="motion " src="v/casent.mp4" poster="v/casent.jpg" width="640" height="640" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video></div><div class="kind"></div><h3><span class="ja">ウォッチ版</span><span class="en">Watch edition</span></h3><div class="p"><span data-price="watch"></span></div><a class="go" data-store="watch" href="#"><span class="ja">Apple Watch TOKIWAZA Watch</span><span class="en">Apple Watch, TOKIWAZA Watch</span></a><a class="go" data-store="wear" href="#"><span class="ja">Android スケルトンビヨン</span><span class="en">Android, Skeleton</span></a><a class="go" data-store="wearb" href="#"><span class="ja">Android カセントブルービヨン</span><span class="en">Android, Casent Blue Billon</span></a><span class="go" style="border:0;color:var(--muted)"><span class="ja">Apple Watch カセントブルービヨン（審査中）</span><span class="en">Apple Watch, Casent Blue Billon (in review)</span></span></div><div class="ed" data-ed="phone"><div class="pic"><video class="motion " src="v/front.mp4" poster="v/front.jpg" width="760" height="760" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video></div><div class="kind"></div><h3><span class="ja">スマートフォン版</span><span class="en">Smartphone edition</span></h3><div class="p"><span data-price="phone"></span></div><a class="go" data-store="ios" href="#"><span class="ja">iPhone 版</span><span class="en">iPhone</span></a><a class="go" data-store="android" href="#"><span class="ja">Android 版</span><span class="en">Android</span></a></div><div class="ed" data-ed="pc"><div class="pic"><video class="motion " src="v/pc.mp4" poster="v/pc.jpg" width="1120" height="630" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video></div><div class="kind"></div><h3><span class="ja">パソコン版</span><span class="en">PC edition</span></h3><div class="p"><span data-price="pc"></span></div><a class="go" data-store="pc" href="#"><span class="ja">Windows 版</span><span class="en">Windows</span></a><a class="go" data-store="pc" href="#"><span class="ja">Mac 版</span><span class="en">Mac</span></a></div><div class="ed" data-ed="kit"><div class="pic"><video class="motion " src="v/kit.mp4" poster="v/kit.jpg" width="1120" height="628" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video></div><div class="kind"></div><h3><span class="ja">手作り版</span><span class="en">Hand-assembly edition</span></h3><div class="p"><span class="ja">12,000<small>円から（税込）</small></span><span class="en">from 12,000<small>JPY, tax incl.</small></span></div><a class="go" href="kit.html?device=ios"><span class="ja">iPhone 版</span><span class="en">iPhone</span></a><a class="go" href="kit.html?device=android"><span class="ja">Android 版</span><span class="en">Android</span></a><a class="go" href="kit.html?device=pc"><span class="ja">Windows 版・Mac 版</span><span class="en">Windows, Mac</span></a></div></div>
     <div class="set reveal">
       <div class="kind"><span class="ja">セット</span><span class="en">Set</span></div>
       <h3><span class="ja">3 点セット</span><span class="en">Three-piece set</span></h3>
@@ -245,7 +241,7 @@
         <li><span class="ja">時計を立体のまま、その場で描いて動かします。そのため、機種の処理性能によって動きのなめらかさが変わります。</span><span class="en">The watch is drawn in 3D as it runs, so how smoothly it moves depends on the processing power of your device.</span></li>
         <li><span class="ja">数年以上前の機種や、処理性能の低い機種では、読み込みに時間がかかり、動きがなめらかにならない場合があります。表示できない場合もあります。</span><span class="en">On devices several years old, or with modest processors, loading takes longer and the motion may not be smooth. On some devices the watch may not be shown.</span></li>
         <li><span class="ja">おすすめの機種：iPhone 13 以降、Android は 2021 年以降の上位機種。</span><span class="en">Recommended: iPhone 13 or later; on Android, a high-end model from 2021 or later.</span></li>
-        <li><span class="ja">対応：iOS 16.4 以降／Android 8.0 以降／Windows のブラウザー（Chrome・Edge）。</span><span class="en">Requires iOS 16.4 or later, Android 8.0 or later, or a Windows browser (Chrome or Edge).</span></li>
+        <li><span class="ja">対応：iOS 16.4 以降／Android 8.0 以降／Windows（Chrome・Edge）／Apple シリコンの Mac（Safari・Chrome）。Intel の Mac は未確認です。</span><span class="en">Requires iOS 16.4 or later, Android 8.0 or later, Windows (Chrome or Edge), or a Mac with Apple silicon (Safari or Chrome). Not tested on Intel Macs.</span></li>
       </ul>
     </div>
   </div>
@@ -285,13 +281,7 @@
         <p style="margin-top:14px"><span class="ja">実時刻で動く、3D のトゥールビヨン懐中時計。</span><span class="en">A 3D tourbillon pocket watch that keeps real time.</span></p>
         <p><span class="ja">運営</span><span class="en">Operated by</span>：<span class="ja" data-fill="company"></span><span class="en" data-fill="company-en"></span></p>
       </div>
-      <ul>
-        <li><a href="index.html"><span class="ja">トップ</span><span class="en">Home</span></a></li>
-        <li><a href="products.html"><span class="ja">製品</span><span class="en">Products</span></a></li>
-        <li><a href="buy.html"><span class="ja">ご購入</span><span class="en">Buy</span></a></li>
-        <li><a href="company.html"><span class="ja">会社情報</span><span class="en">Company</span></a></li>
-        <li><a href="contact.html"><span class="ja">お問い合わせ</span><span class="en">Contact</span></a></li>
-      </ul>
+      <ul><li><a href="index.html"><span class="ja">トップ</span><span class="en">Home</span></a></li><li><a href="products.html"><span class="ja">製品</span><span class="en">Products</span></a></li><li><a href="watch.html"><span class="ja">ウォッチ版</span><span class="en">Watch</span></a></li><li><a href="kit.html"><span class="ja">手作り版</span><span class="en">Hand-assembly</span></a></li><li><a href="play.html"><span class="ja">ゲーム</span><span class="en">Game</span></a></li><li><a href="buy.html"><span class="ja">ご購入</span><span class="en">Buy</span></a></li><li><a href="company.html"><span class="ja">会社情報</span><span class="en">Company</span></a></li><li><a href="contact.html"><span class="ja">お問い合わせ</span><span class="en">Contact</span></a></li></ul>
       <ul>
         <li><a href="privacy.html"><span class="ja">プライバシーポリシー</span><span class="en">Privacy Policy</span></a></li>
         <li><a href="tokushoho.html"><span class="ja">特定商取引法に基づく表示</span><span class="en">Legal Notice (Japan SCTA)</span></a></li>
@@ -300,7 +290,7 @@
     <div class="copy">&copy; <span data-fill="year"></span> <span class="ja" data-fill="company"></span><span class="en" data-fill="company-en"></span></div>
   </div>
 </footer>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?1223n"></script>
 <script>
 /* =====================================================================
    発売の日に変えるのはここだけ / the only place to edit at launch
@@ -310,13 +300,13 @@ var BUY = {
   launched: true,                 // false = 発売前の表示（お知らせの受付だけ）
   notify:  "https://forms.gle/qVnJFUpxuD1kvqK38",                     // 発売のお知らせの受付フォームの URL
   ios:     "https://apps.apple.com/jp/app/id6846203344",                     // App Store の製品ページ
-  android: "",                     // Google Play の製品ページ
-  watch:   "",                     // App Store（Apple Watch 版）
-  wear:    "",                     // Google Play（Android のスマートウォッチ版・Wear OS）
+  android: "https://play.google.com/store/apps/details?id=com.tokiwaza.pocketwatch",                     // Google Play の製品ページ
+  watch:   "https://apps.apple.com/jp/app/id6844226217",                     // App Store（Apple Watch 版）
+  wear:    "https://play.google.com/store/apps/details?id=com.tokiwaza.pocketwatch.wear", wearb: "https://play.google.com/store/apps/details?id=com.tokiwaza.pocketwatch.wearb",                     // Google Play（Android のスマートウォッチ版・Wear OS）
   pc:      "https://buy.stripe.com/9B614nei65J75sp7wL38400",
   pckit:   "https://buy.stripe.com/6oUeVd5LAefD085eZd38402",                     // パソコン版 手作りキット付き（15,000 円）
   pcaddon: "https://buy.stripe.com/6oUeVdc9Y5J71c96sH38403",                     // 手作りキットの追加（5,000 円、時計の番号を入力）                     // パソコン版の決済ページ
-  autoJump: true,                  // スマホでは売り場へ自動で移る（1.2 秒後）
+  autoJump: false,                  // スマホでは売り場へ自動で移る（1.2 秒後）
   price: { phone: ["10,000", "10,000"], watch: ["3,000", "3,000"], pc: ["10,000", "10,000"], pckit: ["15,000", "15,000"], pcaddon: ["5,000", "5,000"] }
 };
 (function () {
@@ -335,7 +325,7 @@ var BUY = {
     var u = launched ? BUY[a.getAttribute("data-store")] : "";
     if (u) a.href = u; else { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.innerHTML = launched ? '<span class="ja">準備中</span><span class="en">Soon</span>' : '<span class="ja">まもなく</span><span class="en">Coming soon</span>'; }
   });
-  var here = document.querySelector('[data-ed="' + dev + '"]');
+  var here = document.querySelector('[data-ed="' + (dev === "pc" ? "pc" : "phone") + '"]');
   if (here) { here.classList.add("here"); here.querySelector(".kind").insertAdjacentHTML("beforeend", '<span class="here-tag ja">　この端末</span><span class="here-tag en"> · this device</span>'); }
 
   if (!launched || !BUY[dev]) {

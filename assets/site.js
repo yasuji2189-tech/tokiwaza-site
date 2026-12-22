@@ -7,8 +7,10 @@ var BRAND = {
   nameJa: "時技",            // 和文表記（読み：ときわざ）
   meaningJa: "時を刻む技。時計職人の技を表した名。",
   meaningEn: "Japanese for \"the craft of time\" — the skill of the watchmaker.",
-  company: "有限会社 佐々木経営計算センター",   // 法人名（2026-11-29 利用者から）
-  companyEn: "Sasaki Keiei Keisan Center Co., Ltd.",  // 英語表記（仮：登記・名刺の表記があれば合わせる）
+  company: "時技 TOKIWAZA",   // 会社情報・ページの下に出す名前（2026-12-23 利用者）
+  legal: "有限会社 佐々木経営計算センター",   // 登記の法人名。特定商取引法の表示とプライバシーポリシーだけに使う（法律で必要）
+  legalEn: "Sasaki Keiei Keisan Center Co., Ltd.",
+  companyEn: "TOKIWAZA",  // 英語表記（仮：登記・名刺の表記があれば合わせる）
   domain: "tokiwaza.com",              // ドメイン（2026-11-29 取得済み。tokiwaza.jp も保有）
   email: "info@tokiwaza.com",          // 問い合わせ用メール（2026-11-29 ImprovMX で yasu2189@j.gmobb.jp へ転送、届くことを確認済み）
   year: "2026"
@@ -22,7 +24,7 @@ var BRAND = {
     var map = {
       "brand": BRAND.name, "brand-ja": BRAND.nameJa,
       "brand-meaning-ja": BRAND.meaningJa, "brand-meaning-en": BRAND.meaningEn,
-      "company": BRAND.company, "company-en": BRAND.companyEn,
+      "company": BRAND.company, "company-en": BRAND.companyEn, "legal": BRAND.legal, "legal-en": BRAND.legalEn,
       "email": BRAND.email, "domain": BRAND.domain, "year": BRAND.year
     };
     var els = document.querySelectorAll("[data-fill]");
@@ -35,23 +37,25 @@ var BRAND = {
   }
 
   /* language */
-  function setLang(l) {
+  function setLang(l, keep) {
     root.setAttribute("data-lang", l);
     root.setAttribute("lang", l);
-    try { localStorage.setItem("site-lang", l); } catch (e) {}
+    if (keep) try { localStorage.setItem("site-lang2", l); } catch (e) {}
     var b = document.querySelectorAll("[data-set-lang]");
     for (var i = 0; i < b.length; i++) b[i].setAttribute("aria-pressed", b[i].getAttribute("data-set-lang") === l ? "true" : "false");
     fill();
   }
   var saved = null;
-  try { saved = localStorage.getItem("site-lang"); } catch (e) {}
+  try { saved = localStorage.getItem("site-lang2"); } catch (e) {}
   var q = /[?&]lang=(ja|en)/.exec(location.search);
-  var nav = (navigator.language || "ja").toLowerCase().indexOf("ja") === 0 ? "ja" : "en";
+  var jp = /(^|,)ja/i.test((navigator.languages || []).join(",") + "," + (navigator.language || "ja")); try { jp = jp || Intl.DateTimeFormat().resolvedOptions().timeZone === "Asia/Tokyo"; } catch (e) {}
+  if (jp) { root.setAttribute("translate", "no"); root.classList.add("notranslate"); }
+  var nav = jp ? "ja" : "en";
   setLang(q ? q[1] : (saved || nav));
 
   document.addEventListener("click", function (ev) {
     var t = ev.target.closest ? ev.target.closest("[data-set-lang]") : null;
-    if (t) { ev.preventDefault(); setLang(t.getAttribute("data-set-lang")); }
+    if (t) { ev.preventDefault(); setLang(t.getAttribute("data-set-lang"), true); }
     var m = ev.target.closest ? ev.target.closest(".menu-btn") : null;
     if (m) { var open = root.classList.toggle("nav-open"); m.setAttribute("aria-expanded", open ? "true" : "false"); }
   });
@@ -79,3 +83,7 @@ var BRAND = {
     document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
   }
 })();
+
+(function(){document.querySelectorAll('.story-film').forEach(function(b){b.addEventListener('click',function(){var v=document.createElement('video');v.src=b.getAttribute('data-film');v.controls=true;v.autoplay=true;v.playsInline=true;v.className=b.className;v.poster=b.getAttribute('data-poster')||'v/story.jpg';b.replaceWith(v);v.play().catch(function(){})})});var p=document.querySelector('[data-play]');if(p)p.addEventListener('click',function(e){e.preventDefault();document.getElementById('story').scrollIntoView({behavior:'smooth'});var l=document.documentElement.getAttribute('data-lang')==='en'?'en':'ja',f=document.querySelector('button.story-film.'+l);if(f)f.click()})})();
+/* 2026-12-23: the film with sound, loaded only when pressed */
+(function(){var f=document.getElementById("film");if(f)f.addEventListener("click",function(){f.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/wsPm3LD2G_Y?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="TOKIWAZA"></iframe>'},{once:true})})();
