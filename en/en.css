@@ -1,0 +1,8 @@
+/* English pages */
+body{font-family:"Source Sans 3","Segoe UI","Helvetica Neue",Arial,sans-serif;word-break:normal;overflow-wrap:break-word}
+h1,h2,h3{word-break:normal;letter-spacing:.01em!important;line-height:1.25!important}
+.tale p,.pt p{line-height:1.8}
+.story-film .p{max-width:92%;white-space:normal;text-align:center;line-height:1.35}
+.eds>*{min-width:0}@media(max-width:900px){.eds{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.ed .p{font-size:20px!important}.ed .p{white-space:normal}.ed .p small,.ed .p span small{display:block!important;margin:2px 0 0!important}}
+.lang a{text-decoration:none!important;border:0!important}
+.lang a,.lang span{font:inherit;font-size:12.5px;letter-spacing:.08em;padding:5px 9px;color:var(--muted)}.lang span{color:var(--text)}
