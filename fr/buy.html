@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html data-lang="fr" lang="fr">
+<head><meta charset="utf-8"><script>(function(){try{if(/(^|,)ja/i.test((navigator.languages||[]).join(",")+","+navigator.language)||Intl.DateTimeFormat().resolvedOptions().timeZone==="Asia/Tokyo"){var r=document.documentElement;r.setAttribute("translate","no");r.classList.add("notranslate");var m=document.createElement("meta");m.name="google";m.content="notranslate";document.head.appendChild(m)}}catch(e){}})()</script><title>Acheter | TOKIWAZA</title><meta name="description" content="Achetez le tourbillon TOKIWAZA pour iPhone, Android, Apple Watch, montres Android, Windows et Mac."><meta property="og:title" content="Acheter | TOKIWAZA"><meta property="og:description" content="Achetez le tourbillon TOKIWAZA pour iPhone, Android, Apple Watch, montres Android, Windows et Mac."><meta property="og:image" content="https://tokiwaza.com/v/hero.jpg"><meta property="og:url" content="https://tokiwaza.com/fr/buy"><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://tokiwaza.com/fr/buy"><link rel="alternate" hreflang="ja" href="https://tokiwaza.com/buy"><link rel="alternate" hreflang="en" href="https://tokiwaza.com/en/buy"><link rel="alternate" hreflang="de" href="https://tokiwaza.com/de/buy"><link rel="alternate" hreflang="fr" href="https://tokiwaza.com/fr/buy"><link rel="alternate" hreflang="es" href="https://tokiwaza.com/es/buy"><link rel="alternate" hreflang="it" href="https://tokiwaza.com/it/buy"><link rel="alternate" hreflang="ar" href="https://tokiwaza.com/ar/buy"><link rel="alternate" hreflang="x-default" href="https://tokiwaza.com/en/buy">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<link href="../assets/style.css?1223o" rel="stylesheet"/><link href="../en/en.css?1224g" rel="stylesheet"/>
+<style>
+/* ---- purchase page (draft 2026-12-05, second design) ---- */
+.b-hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+.b-hero::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(46% 60% at 22% 50%, rgba(201,179,126,.07), transparent 72%); }
+.b-grid { position: relative; max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; gap: clamp(24px, 4vw, 56px); min-height: min(calc(100vh - 64px), 860px); }
+.b-copy { padding: 40px 0; }
+.b-copy h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(23px, 2.75vw, 37px); line-height: 1.6; letter-spacing: .07em; margin: 0 0 18px; white-space: nowrap; }
+[data-lang="fr"] .b-copy h1 { letter-spacing: .02em; line-height: 1.3; }
+.b-copy .lead { color: var(--muted); max-width: 30em; margin: 0 0 30px; }
+.b-media { position: relative; }
+.b-media video, .b-media img { width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block; background: var(--bg); }
+.b-hero { background: #27282c; padding: 0; }
+.b-media::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 60px 30px var(--bg); }
+
+/* the offer for this device */
+.offer { border-top: 1px solid var(--line-strong); padding-top: 22px; max-width: 30em; }
+.offer .for { font-size: 11px; letter-spacing: .34em; color: var(--gold); text-transform: uppercase; margin: 0 0 12px; }
+.offer .name { font-family: var(--serif); font-size: clamp(20px, 2.2vw, 26px); letter-spacing: .1em; margin: 0; }
+.offer .price { font-family: var(--serif); font-size: clamp(30px, 3.6vw, 44px); letter-spacing: .04em; margin: 6px 0 4px; line-height: 1.3; }
+.offer .price small { font-family: var(--sans); font-size: 12px; letter-spacing: .14em; color: var(--muted); margin-left: 10px; }
+.offer .fine { font-size: 12.5px; color: var(--muted); margin: 14px 0 0; line-height: 1.9; }
+.opt { margin: 26px 0 0; padding: 22px 0 0; border-top: 1px solid rgba(212,175,55,.28); }
+.opt .optname { font-size: 13px; letter-spacing: .2em; color: var(--gold); margin: 0; }
+.opt .price.small { font-size: clamp(22px, 2.4vw, 28px); }
+.opt .gold-btn { margin-top: 16px; }
+.opt .fine { margin-top: 6px; }
+.kitlang { margin: 14px 0 0; }
+.kitlang label { display: block; font-size: 12.5px; letter-spacing: .08em; color: var(--muted); margin: 0 0 6px; }
+.kitlang select { min-width: min(330px, 100%); padding: 11px 14px; font-size: 16px; color: inherit; background: transparent; border: 1px solid var(--gold); border-radius: 2px; font-family: inherit; }
+.kitlang select option { color: #1b1c1f; background: #fff; }
+.gold-btn { display: inline-flex; align-items: center; justify-content: center; gap: 16px; margin-top: 22px; min-width: min(330px, 100%); padding: 17px 34px;
+  border: 1px solid var(--gold); color: var(--gold); font-size: 13px; letter-spacing: .3em; background: linear-gradient(180deg, rgba(201,179,126,.10), rgba(201,179,126,.02)); transition: background .35s, color .35s, letter-spacing .35s; }
+.gold-btn::after { content: ""; width: 26px; height: 1px; background: currentColor; transition: width .35s; }
+.gold-btn:hover { background: var(--gold); color: #1b1c1f; border-color: var(--gold); }
+.gold-btn:hover::after { width: 40px; }
+.gold-btn[aria-disabled="true"] { opacity: .55; pointer-events: none; }
+
+/* ornament */
+.orn { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 0 auto 22px; color: var(--gold); }
+.orn::before, .orn::after { content: ""; width: 64px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+.orn::after { transform: scaleX(-1); }
+.orn i { width: 7px; height: 7px; border: 1px solid var(--gold); transform: rotate(45deg); display: block; }
+
+/* editions */
+.b-sec { padding: clamp(64px, 9vw, 120px) 0; }
+.b-sec.deep { background: var(--bg-deep); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.b-head { text-align: center; margin-bottom: clamp(36px, 5vw, 64px); }
+.b-head h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(22px, 2.6vw, 32px); letter-spacing: .14em; margin: 0; }
+.b-head p { color: var(--muted); margin: 14px auto 0; max-width: 34em; }
+.eds { display: grid; grid-template-columns: repeat(5, 1fr); border: 1px solid var(--line); }
+.ed { padding: 0 0 28px; border-right: 1px solid var(--line); display: flex; flex-direction: column; text-align: center; background: var(--bg); transition: background .4s; }
+.ed:last-child { border-right: 0; }
+.ed:hover { background: var(--panel); }
+.ed .pic { aspect-ratio: 1/1; overflow: hidden; }
+.ed .pic img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2,.6,.2,1); }
+.ed:hover .pic img { transform: scale(1.05); }
+.ed .kind { font-size: 10.5px; letter-spacing: .3em; color: var(--gold); margin: 22px 12px 8px; text-transform: uppercase; }
+.ed h3 { font-family: var(--serif); font-weight: 500; font-size: 17px; letter-spacing: .08em; margin: 0 12px; line-height: 1.6; min-height: 3.2em; display: flex; align-items: center; justify-content: center; }
+.ed .p { font-family: var(--serif); font-size: 21px; letter-spacing: .04em; margin: 10px 0 2px; }
+.ed .p { white-space: nowrap; }
+.ed .p small { display: inline; margin-left: 6px; font-family: var(--sans); font-size: 10.5px; letter-spacing: .12em; color: var(--faint); }
+.ed .go { margin: 18px auto 0; font-size: 11.5px; letter-spacing: .26em; color: var(--text); border-bottom: 1px solid var(--gold); padding-bottom: 5px; }
+.ed .go:hover { color: var(--gold); }
+.ed .go[aria-disabled="true"] { color: var(--faint); border-color: var(--line); pointer-events: none; }
+.ed .tag { font-size: 11px; letter-spacing: .08em; color: var(--faint); margin: 6px 10px 0; min-height: 1.9em; }
+.wnote { margin: 34px auto 0; max-width: 760px; border: 1px solid var(--line); padding: 24px 28px; background: var(--bg-deep); }
+.wnote h3 { font-family: var(--serif); font-weight: 500; font-size: 15.5px; letter-spacing: .06em; margin: 0 0 12px; color: var(--text); }
+.wnote ul { margin: 0; padding: 0; list-style: none; }
+.wnote li { position: relative; padding-left: 18px; color: var(--muted); font-size: 13.5px; line-height: 1.95; }
+.wnote li::before { content: ""; position: absolute; left: 2px; top: .95em; width: 6px; height: 1px; background: var(--gold); }
+.ed.here { background: linear-gradient(180deg, rgba(201,179,126,.09), transparent 60%); }
+.ed .kind .here-tag { letter-spacing: .12em; }
+
+/* three points */
+.pts { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(28px, 6vw, 88px); align-items: center; }
+.pts .tall { aspect-ratio: 9/14; overflow: hidden; border: 1px solid var(--line); }
+.pts .tall img { width: 100%; height: 100%; object-fit: cover; }
+.pt { display: grid; grid-template-columns: 64px 1fr; gap: 6px 20px; padding: 26px 0; border-bottom: 1px solid var(--line); }
+.pt:first-of-type { border-top: 1px solid var(--line); }
+.pt .no { font-family: var(--serif); font-size: 30px; color: var(--gold); line-height: 1.2; letter-spacing: .04em; }
+.pt h3 { font-family: var(--serif); font-weight: 500; font-size: 19px; letter-spacing: .08em; margin: 0 0 6px; }
+.pt p { margin: 0; color: var(--muted); }
+
+/* the line */
+.say { text-align: center; }
+.say blockquote { font-family: var(--serif); font-size: clamp(19px, 2.4vw, 28px); line-height: 2.1; letter-spacing: .1em; margin: 0 auto; max-width: 26em; }
+[data-lang="fr"] .say blockquote { letter-spacing: .02em; line-height: 1.7; font-style: italic; }
+.say .after { margin-top: 44px; }
+.set { border: 1px solid var(--line); border-top: 0; text-align: center; padding: 30px 20px 30px; background: var(--bg); }
+.set .kind { font-size: 10.5px; letter-spacing: .3em; color: var(--gold); margin: 0 0 8px; text-transform: uppercase; }
+.set h3 { font-family: var(--serif); font-weight: 500; font-size: 17px; letter-spacing: .08em; margin: 0; }
+.set .p { font-family: var(--serif); font-size: 26px; letter-spacing: .04em; margin: 10px 0 8px; }
+.set .p small { margin-left: 6px; font-family: var(--sans); font-size: 10.5px; letter-spacing: .12em; color: var(--faint); }
+.set .sum { font-size: 13.5px; color: var(--muted); margin: 0; }
+.set .how { font-size: 14.5px; color: var(--text); margin: 14px auto 0; max-width: 44em; }
+.b-note { font-size: 12.5px; color: var(--faint); text-align: center; margin: 34px auto 0; max-width: 46em; }
+.draft { position: fixed; left: 12px; bottom: 12px; z-index: 20; background: #5a2a2a; color: #fff; padding: 6px 12px; font-size: 12px; letter-spacing: .04em; }
+[hidden] { display: none !important; }
+@media (max-width: 980px) {
+  .b-grid { grid-template-columns: 1fr; min-height: 0; max-height: none; gap: 0; }
+  .b-media { order: -1; max-width: 520px; margin: 0 auto; width: 100%; }
+  .b-copy { padding: 8px 0 56px; }
+  .eds { grid-template-columns: 1fr 1fr; }
+  .ed { border-bottom: 1px solid var(--line); }
+  .ed:nth-child(2n) { border-right: 0; }
+  .ed:last-child { grid-column: 1 / -1; border-bottom: 0; }
+  .ed:last-child .pic { aspect-ratio: 2/1; }
+  .pts { grid-template-columns: 1fr; }
+  .pts .tall { aspect-ratio: 4/3; }
+}
+@media (max-width: 560px) {
+  .say blockquote { font-size: 17px; letter-spacing: .05em; line-height: 2.2; }
+  .ed h3 { font-size: 15.5px; }
+  .draft { font-size: 10px; padding: 4px 8px; }
+}
+.eds{grid-template-columns:repeat(4,1fr)}.ed{border-bottom:0}.ed:nth-child(2n){border-right:1px solid var(--line)}.ed:last-child{grid-column:auto;border-right:0}.ed:last-child .pic{aspect-ratio:1/1}
+.ed .pic video{width:100%;height:100%;object-fit:cover;aspect-ratio:auto}.ed h3{min-height:0;font-size:20px}.ed .kind{margin-top:14px;min-height:1.7em;font-size:12.5px;letter-spacing:.06em}.ed .p{font-size:23px;margin:4px 0 2px}.ed .p small{font-size:13px;color:var(--muted);letter-spacing:.02em}.ed .go{font-size:14.5px;letter-spacing:.03em;margin:14px auto 0}.gold-btn{font-size:15px;letter-spacing:.1em}.offer .fine{font-size:13.5px}.offer .for{font-size:13px;letter-spacing:.1em}.wnote{font-size:14.5px}
+@media(max-width:900px){.eds{grid-template-columns:1fr 1fr}.ed{border-bottom:1px solid var(--line)}.ed:nth-child(2n){border-right:0}}</style>
+<link href="../assets/lang4.css?1224g" rel="stylesheet"/></meta><link rel="stylesheet" href="fr.css?1224g"><link rel="stylesheet" href="../assets/lang4.css?1224g"></head>
+<body>
+<header class="site-header">
+<div class="bar">
+<a class="logo" href="index.html"><span class="mark">TOKIWAZA</span></a>
+<nav aria-label="Menu principal" class="nav"><a href="index.html">Accueil</a><a href="products.html">Produits</a><a href="watch.html">Montre connectée</a><a href="kit.html">Kit à monter</a><a href="play.html">Jeu</a><a aria-current="page" href="buy.html">Acheter</a><a href="company.html">Entreprise</a><a href="contact.html">Contact</a></nav>
+<div aria-label="Langue" class="lang" role="group"><details><summary>FR</summary><span class="ll"><a href="../buy.html?lang=ja" hreflang="ja" lang="ja">日本語</a><a data-go="en" href="../en/buy.html" hreflang="en" lang="en">English</a><a data-go="de" href="../de/buy.html" hreflang="de" lang="de">Deutsch</a><span aria-current="true" lang="fr">Français</span><a data-go="es" href="../es/buy.html" hreflang="es" lang="es">Español</a><a data-go="it" href="../it/buy.html" hreflang="it" lang="it">Italiano</a><a data-go="ar" href="../ar/buy.html" hreflang="ar" lang="ar">العربية</a></span></details></div>
+<button aria-expanded="false" aria-label="Menu" class="menu-btn" type="button"><span></span><span></span><span></span></button>
+</div>
+</header>
+<main>
+<section class="b-hero">
+<div class="b-grid">
+<div class="b-copy">
+<p class="eyebrow">Achat</p>
+<h1>Faite avec soin,<br/>roue après roue.</h1>
+<p class="lead">La cage fait un tour par minute. Chaque roue engrène selon son nombre de dents et garde l’heure actuelle. Une montre de poche mécanique à tourbillon, construite dans l’écran.</p>
+<div class="offer" hidden="" id="before">
+<p class="for">Bientôt</p>
+<p class="name">Un seul e-mail, le jour de la mise en vente.</p>
+<a class="gold-btn" href="#" id="notify">Me prévenir de la mise en vente</a>
+<p class="fine">Seulement votre adresse e-mail. Elle ne sert à rien d’autre.</p>
+</div>
+<div class="offer" hidden="" id="after">
+<p class="for">Pour cet appareil</p>
+<div data-for="ios" hidden="">
+<p class="name">Édition smartphone, iPhone</p>
+<p class="price"><span data-price="phone"></span></p>
+<a class="gold-btn" data-store="ios" href="#">Acheter sur l’App Store</a><p class="fine">Vous pouvez ajouter le kit à monter (JPY 2 000) dans l’app. <a href="kit.html?device=ios">Voir le kit</a></p>
+</div>
+<div data-for="android" hidden="">
+<p class="name">Édition smartphone, Android</p>
+<p class="price"><span data-price="phone"></span></p>
+<a class="gold-btn" data-store="android" href="#">Acheter sur Google Play</a><p class="fine">Vous pouvez ajouter le kit à monter (JPY 2 000) dans l’app. <a href="kit.html?device=android">Voir le kit</a></p>
+</div>
+<div data-for="pc" hidden="">
+<p class="name">Édition ordinateur (Windows, Mac), numérotée</p>
+<div class="opt">
+<p class="optname">Montre finie</p>
+<p class="price"><span data-price="pc"></span></p>
+<p class="fine">La montre assemblée, prête à être admirée.</p>
+<a class="gold-btn" data-store="pc" href="#">Acheter la montre finie</a>
+</div>
+<div class="opt">
+<p class="optname">Avec le kit à monter</p>
+<p class="price"><span data-price="pckit"></span></p>
+<p class="fine">La montre finie, avec un kit de trois jours pour assembler vous-même cette même montre, pièce par pièce. En suivant les instructions à l’écran et la voix, vous choisissez chaque pièce à la souris, l’orientez et serrez les vis. Comptez environ une heure à une heure et demie par jour (selon les personnes).</p>
+<div class="kitlang">
+<label for="kitLang">Langue du kit (pas encore en français)</label>
+<select data-kitlang="" id="kitLang"><option value="ja">Japonais</option><option value="en">Anglais</option><option value="es">Espagnol</option><option value="pt">Portugais (Brésil)</option><option value="zh">Chinois traditionnel</option><option value="ar">Arabe</option></select>
+<p class="fine">Les instructions, les sous-titres et la voix du kit sont dans la langue choisie. Le français n’est pas encore disponible. Le japonais est toujours inclus.</p>
+</div>
+<a class="gold-btn" data-store="pckit" href="#">Acheter avec le kit</a>
+</div>
+<div class="opt optsmall">
+<p class="optname">Vous avez déjà la montre finie ?</p>
+<p class="price small"><span data-price="pcaddon"></span></p>
+<p class="fine">Vous pouvez ajouter le kit seul. Sur la page de paiement, indiquez le numéro de votre montre (par exemple FIWSHI-5101). Nous préparons le kit avec le même numéro et envoyons les instructions de téléchargement par e-mail dans les 24 heures suivant le paiement.</p>
+<div class="kitlang">
+<label for="kitLang2">Langue du kit (pas encore en français)</label>
+<select data-kitlang="" id="kitLang2"><option value="ja">Japonais</option><option value="en">Anglais</option><option value="es">Espagnol</option><option value="pt">Portugais (Brésil)</option><option value="zh">Chinois traditionnel</option><option value="ar">Arabe</option></select>
+</div>
+<a class="gold-btn" data-store="pcaddon" href="#">Ajouter le kit</a>
+</div>
+<p class="fine">Carte, Apple Pay ou Google Pay. Pour la montre finie et la montre avec kit, le téléchargement est prêt juste après le paiement. Le téléchargement avec kit pèse environ 320 Mo.</p>
+</div>
+</div>
+</div>
+<div class="b-media">
+<video aria-label="TOKIWAZA" autoplay="" class="motion" loop="" muted="" playsinline="" poster="../img/watch_motion_hd_poster.jpg">
+<source src="../img/watch_motion_hd.webm" type="video/webm"/><source src="../img/watch_motion_hd.mp4" type="video/mp4"/>
+</video>
+</div>
+</div>
+</section>
+<section class="b-sec" id="editions">
+<div class="wrap">
+<div class="b-head reveal">
+<div class="orn"><i></i></div>
+<h2>Quatre éditions</h2>
+<p>Dans la main, au poignet, sur le bureau. Choisissez celle de votre appareil.</p>
+</div>
+<div class="eds reveal"><div class="ed" data-ed="watch"><div class="pic"><video aria-hidden="true" autoplay="" class="motion" height="640" loop="" muted="" playsinline="" poster="../v/casent.jpg" preload="metadata" src="../v/casent.mp4" width="640"></video></div><div class="kind"></div><h3>Édition montre connectée</h3><div class="p"><span data-price="watch"></span></div><a class="go" data-store="watch" href="#">Apple Watch, TOKIWAZA Watch</a><a class="go" data-store="wear" href="#">Android, Skeleton</a><a class="go" data-store="wearb" href="#">Android, Casent Blue Billon</a><span class="go" style="border:0;color:var(--muted)">Apple Watch, Casent Blue Billon (en validation)</span></div><div class="ed" data-ed="phone"><div class="pic"><video aria-hidden="true" autoplay="" class="motion" height="760" loop="" muted="" playsinline="" poster="../v/front.jpg" preload="metadata" src="../v/front.mp4" width="760"></video></div><div class="kind"></div><h3>Édition smartphone</h3><div class="p"><span data-price="phone"></span></div><a class="go" data-store="ios" href="#">iPhone</a><a class="go" data-store="android" href="#">Android</a></div><div class="ed" data-ed="pc"><div class="pic"><video aria-hidden="true" autoplay="" class="motion" height="630" loop="" muted="" playsinline="" poster="../v/pc.jpg" preload="metadata" src="../v/pc.mp4" width="1120"></video></div><div class="kind"></div><h3>Édition ordinateur</h3><div class="p"><span data-price="pc"></span></div><a class="go" data-store="pc" href="#">Windows</a><a class="go" data-store="pc" href="#">Mac</a></div><div class="ed" data-ed="kit"><div class="pic"><video aria-hidden="true" autoplay="" class="motion" height="628" loop="" muted="" playsinline="" poster="../en/m/kit.jpg?1224g" preload="metadata" src="../en/m/kit.mp4?1224g" width="1120"></video></div><div class="kind"></div><h3>Édition à monter</h3><div class="p">dès 12 000<small>JPY TTC</small></div><a class="go" href="kit.html?device=ios">iPhone</a><a class="go" href="kit.html?device=android">Android</a><a class="go" href="kit.html?device=pc">Windows, Mac</a></div></div>
+<div class="set reveal">
+<div class="kind">Ensemble</div>
+<h3>Ensemble de trois</h3>
+<div class="p">25 000<small>JPY TTC</small></div>
+<p class="sum">Édition montre connectée 3 000 + édition smartphone 10 000 + édition ordinateur avec kit 12 000 (prix normal 15 000)</p>
+<p class="how">Si vous possédez les éditions smartphone et montre connectée, vous pouvez acheter l’édition ordinateur avec kit à JPY 12 000 TTC, soit JPY 3 000 de moins (pas de remise sur la montre finie seule). Réunissez les deux moitiés du mot de passe affichées dans les apps (la première sur l’écran d’accueil de l’édition smartphone, la seconde sur l’écran d’appui long de l’édition montre) et saisissez-le dans le champ « code promotionnel » de la page de paiement de l’édition avec kit.</p>
+</div>
+<div class="wnote reveal">
+<h3>* À propos des éditions montre connectée (Apple Watch et montres Android)</h3>
+<ul>
+<li>Elles montrent uniquement la face avant. Il n’est pas possible de tourner la montre à 360° ni de zoomer.</li>
+<li>Sur l’édition Apple Watch, le ressort se remonte avec la Digital Crown. Les aiguilles ne se règlent pas.</li>
+<li>Le logo et le numéro de série n’y figurent pas.</li>
+<li>Conçues pour un petit écran, elles sont moins détaillées que les éditions smartphone et ordinateur.</li>
+<li>Elles affichent des images précalculées au rythme de l’heure actuelle : les aiguilles donnent l’heure du moment et la cage du tourbillon fait un tour par minute.</li>
+<li>Sur Apple Watch, ouvrez l’app pour la voir.</li>
+</ul>
+</div>
+<div class="wnote reveal">
+<h3>Performances sur smartphone et ordinateur</h3>
+<ul>
+<li>La montre est dessinée en 3D pendant qu’elle tourne ; sa fluidité dépend donc de la puissance de votre appareil.</li>
+<li>Sur les appareils de plusieurs années ou aux processeurs modestes, le chargement est plus long et le mouvement peut manquer de fluidité. Sur certains appareils, la montre peut ne pas s’afficher.</li>
+<li>Recommandé : iPhone 13 ou plus récent ; sur Android, un modèle haut de gamme de 2021 ou plus récent.</li>
+<li>Nécessite iOS 16.4 ou ultérieur, Android 8.0 ou ultérieur, Windows (Chrome ou Edge) ou un Mac avec puce Apple (Safari ou Chrome). Non testé sur les Mac Intel. Les apps, l’édition ordinateur et le kit ne sont pas encore disponibles en français.</li>
+</ul>
+</div>
+</div>
+</section>
+<section class="b-sec deep">
+<div class="wrap">
+<div class="pts">
+<div class="tall reveal"><img alt="" src="../img/closeup_tourbillon.jpg"/></div>
+<div class="reveal">
+<p class="eyebrow">À propos de la montre</p>
+<div class="pt"><div class="no">01</div><div><h3>Une cage qui fait un tour par minute</h3><p>Un tourbillon qui emporte tout son échappement. Rien n’est accéléré : il tourne à l’heure actuelle.</p></div></div>
+<div class="pt"><div class="no">02</div><div><h3>Fidèle à chaque dent</h3><p>Du barillet à l’échappement, aux aiguilles et à la date, chaque roue engrène et tourne comme le dicte son nombre de dents.</p></div></div>
+<div class="pt"><div class="no">03</div><div><h3>Remontage et mise à l’heure, par la couronne</h3><p>Le ressort moteur se remonte par la couronne. Au dos du boîtier, un seul papillon et un numéro pour chaque exemplaire.</p></div></div>
+</div>
+</div>
+</div>
+</section>
+<section class="b-sec say">
+<div class="wrap reveal">
+<div class="orn"><i></i></div>
+<blockquote>Le tourbillon que mon défunt père n’a jamais eu,<br/>construit dans l’écran, fidèle à ses principes.</blockquote>
+<div class="after"><a class="gold-btn" href="#editions" id="again">Achat</a></div>
+<p class="b-note">Une œuvre en 3D qui fonctionne sur votre écran, non une montre physique. Les matières du boîtier et des pierres sont des rendus 3D. S’agissant d’une œuvre numérique, aucun remboursement n’est possible après l’installation (le téléchargement). <a href="tokushoho.html">Mentions légales</a></p>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="foot">
+<div>
+<a class="logo" href="index.html"><span class="mark">TOKIWAZA</span></a>
+<p style="margin-top:14px">Une montre de poche à tourbillon en 3D qui donne l’heure réelle.</p>
+<p>Exploité par : <span>TOKIWAZA</span></p>
+</div>
+<ul><li><a href="index.html">Accueil</a></li><li><a href="products.html">Produits</a></li><li><a href="watch.html">Montre connectée</a></li><li><a href="kit.html">Kit à monter</a></li><li><a href="play.html">Jeu</a></li><li><a href="buy.html">Acheter</a></li><li><a href="company.html">Entreprise</a></li><li><a href="contact.html">Contact</a></li></ul>
+<ul>
+<li><a href="privacy.html">Politique de confidentialité</a></li>
+<li><a href="tokushoho.html">Mentions légales (loi japonaise sur le commerce)</a></li>
+</ul>
+</div>
+<div class="copy">© <span>2026</span> <span>TOKIWAZA</span></div>
+</div>
+</footer>
+<script src="site.js?1224g"></script>
+<script>
+
+var BUY = {
+  launched: true,                 
+  notify:  "https://forms.gle/qVnJFUpxuD1kvqK38",                     
+  ios:     "https://apps.apple.com/app/id6846203344",                     
+  android: "https://play.google.com/store/apps/details?id=com.tokiwaza.pocketwatch&hl=fr",                     
+  watch:   "https://apps.apple.com/app/id6844226217",                     
+  wear:    "https://play.google.com/store/apps/details?id=com.tokiwaza.pocketwatch.wear&hl=fr", wearb: "https://play.google.com/store/apps/details?id=com.tokiwaza.pocketwatch.wearb&hl=fr",                     
+  pc:      "https://buy.stripe.com/9B6eVd7TI3AZbQN04j38405?locale=fr",
+  pckit:   "https://buy.stripe.com/cNibJ15LAc7v3kh04j38404",                     
+  pcaddon: "https://buy.stripe.com/00wcN50rggnLf2ZbN138406",                     
+  autoJump: false,                  
+  price: { phone: ["10 000", "10 000"], watch: ["3 000", "3 000"], pc: ["10 000", "10 000"], pckit: ["15 000", "15 000"], pcaddon: ["5 000", "5 000"] }
+};
+(function () {
+  var q = function (k) { var m = new RegExp("[?&]" + k + "=([a-z]+)").exec(location.search); return m ? m[1] : null; };
+  var ua = navigator.userAgent || "";
+  var dev = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) ? "ios" : /Android/.test(ua) ? "android" : "pc";
+  var preview = q("state") || q("device");               
+  if (q("device")) dev = q("device");
+  var launched = q("state") ? q("state") === "after" : BUY.launched;
+  var $ = function (s) { return document.querySelectorAll(s); };
+  var show = function (el) { if (el) el.hidden = false; };
+
+  [].forEach.call($("[data-price]"), function (e) { var p = BUY.price[e.getAttribute("data-price")];
+    e.innerHTML = '<span class="en">' + p[1] + '<small>JPY TTC</small></span>'; });
+  [].forEach.call($("[data-store]"), function (a) {
+    var u = launched ? BUY[a.getAttribute("data-store")] : "";
+    if (u) a.href = u; else { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.innerHTML = launched ? '<span class="en">Bientôt</span>' : '<span class="en">Bientôt</span>'; }
+  });
+  var here = document.querySelector('[data-ed="' + (dev === "pc" ? "pc" : "phone") + '"]');
+  if (here) { here.classList.add("here"); here.querySelector(".kind").insertAdjacentHTML("beforeend", '<span class="here-tag en">Cet appareil</span>'); }
+
+  if (!launched || !BUY[dev]) {
+    show(document.getElementById("before"));
+    var n = document.getElementById("notify"), again = document.getElementById("again");
+    if (BUY.notify) { n.href = BUY.notify; if (!launched) { again.href = BUY.notify; again.innerHTML = n.innerHTML; } } else n.setAttribute("aria-disabled", "true");
+    return;
+  }
+  show(document.getElementById("after")); show(document.querySelector('[data-for="' + dev + '"]'));
+  
+  var KL = ["ja", "en", "es", "pt", "zh", "ar"], sels = $("[data-kitlang]");
+  if (sels.length) {
+    var nav = "en", saved = null;
+    try { saved = localStorage.getItem("tokiwaza_buy_kitlang"); } catch (e) {}
+    var cur = KL.indexOf(saved) >= 0 ? saved : KL.indexOf(nav) >= 0 ? nav : "en";
+    var apply = function () { [].forEach.call(sels, function (x) { x.value = cur; });
+      ["pckit", "pcaddon"].forEach(function (k) { [].forEach.call($('[data-store="' + k + '"]'), function (a) { if (BUY[k] && a.hasAttribute("href")) a.href = BUY[k] + "?locale=fr&client_reference_id=kit_" + cur; }); });
+      try { localStorage.setItem("tokiwaza_buy_kitlang", cur); } catch (e) {} };
+    [].forEach.call(sels, function (x) { x.addEventListener("change", function () { cur = x.value; apply(); }); }); apply();
+  }
+  if (BUY.autoJump && !preview && (dev === "ios" || dev === "android") && BUY[dev]) setTimeout(function () { location.href = BUY[dev]; }, 1200);
+})();
+</script>
+</body>
+</html>

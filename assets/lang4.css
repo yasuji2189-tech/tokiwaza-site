@@ -1,3 +1,7 @@
-.lang button,.lang a,.lang span{white-space:nowrap}
-@media(max-width:1100px) and (min-width:901px){.site-header .bar{gap:14px}.site-header .nav{gap:14px!important;letter-spacing:.02em!important}.site-header .lang>*{padding-left:6px!important;padding-right:6px!important}}
-@media(max-width:420px){.site-header .bar{gap:10px;padding-left:12px;padding-right:12px}.site-header .logo .mark{font-size:17px;letter-spacing:.16em!important}.site-header .lang>*{padding:6px 7px!important;letter-spacing:.04em!important}}
+.lang{position:relative;border:0!important;direction:ltr}.lang details{position:relative}
+.lang summary{list-style:none;cursor:pointer;border:1px solid var(--line-strong);color:var(--text);font:12.5px/1 var(--sans);letter-spacing:.08em;padding:10px 26px 10px 12px;min-width:30px;position:relative;white-space:nowrap}.lang summary::-webkit-details-marker{display:none}
+.lang summary::after{content:"";position:absolute;right:11px;top:50%;width:5px;height:5px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:translateY(-70%) rotate(45deg)}
+.lang .ll{display:flex!important;flex-direction:column;position:absolute;top:calc(100% + 6px);right:0;min-width:150px;background:#1b1c1f;border:1px solid var(--line-strong);padding:6px 0!important;z-index:30;letter-spacing:0;box-shadow:0 12px 30px #0008}[dir=rtl] .lang .ll{right:auto;left:0}
+.lang .ll>*{display:block;width:100%;box-sizing:border-box;text-align:left;font:15px/1.3 var(--sans)!important;letter-spacing:0!important;padding:10px 16px!important;color:var(--muted)!important;background:none!important;border:0!important;cursor:pointer}.lang .ll>[aria-current]{color:var(--gold)!important}.lang .ll>a:hover,.lang .ll>button:hover{background:#ffffff14!important;color:var(--text)!important}
+@media(max-width:1180px) and (min-width:821px){.site-header .bar{gap:14px}.site-header .nav{gap:14px!important;letter-spacing:.02em!important}}
+@media(max-width:420px){.site-header .bar{gap:12px}.site-header .logo .mark{font-size:18px;letter-spacing:.2em!important}}

@@ -34,3 +34,5 @@
 (function(){var f=document.getElementById("film");if(f)f.addEventListener("click",function(){var v=document.createElement('video');v.src='m/kit_film.mp4?1224c';v.controls=true;v.autoplay=true;v.playsInline=true;v.style.cssText='position:absolute;inset:0;width:100%;height:100%';f.innerHTML='';f.appendChild(v);v.play().catch(function(){})},{once:true})})();
 
 (function(){document.addEventListener("click",function(e){var a=e.target.closest?e.target.closest("[data-go]"):null;if(a)try{localStorage.setItem("site-lang2",a.getAttribute("data-go"))}catch(x){}})})();
+
+(function(){document.addEventListener("click",function(e){var d=document.querySelector(".lang details[open]");if(d&&!d.contains(e.target))d.open=false})})();

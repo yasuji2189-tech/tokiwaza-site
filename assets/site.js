@@ -47,13 +47,13 @@ var BRAND = {
   }
   var saved = null;
   try { saved = localStorage.getItem("site-lang2"); } catch (e) {}
-  var q = /[?&]lang=(ja|en|es|ar)/.exec(location.search);
+  var q = /[?&]lang=(ja|en|de|fr|es|it|ar)/.exec(location.search);
   var jp = /(^|,)ja/i.test((navigator.languages || []).join(",") + "," + (navigator.language || "ja")); try { jp = jp || Intl.DateTimeFormat().resolvedOptions().timeZone === "Asia/Tokyo"; } catch (e) {}
   if (jp) { root.setAttribute("translate", "no"); root.classList.add("notranslate"); }
-  var pick = function () { var a = navigator.languages || [navigator.language || ""]; for (var i = 0; i < a.length; i++) { var k = String(a[i]).slice(0, 2).toLowerCase(); if (k === "en" || k === "es" || k === "ar") return k; } return "en"; }; /* GO_L10N */
+  var pick = function () { var a = navigator.languages || [navigator.language || ""]; for (var i = 0; i < a.length; i++) { var k = String(a[i]).slice(0, 2).toLowerCase(); if (/^(en|de|fr|es|it|ar)$/.test(k)) return k; } return "en"; }; /* GO_L10N */
   var nav = jp ? "ja" : pick();
   /* GO_EN 2026-12-24: English = the pages under /en/ */
-  var goEn = function (rep, l) { var f = location.pathname.split("/").pop() || "index.html"; if (/^company\/|\/company\//.test(location.pathname)) return; if (!/\.html$/.test(f)) f += ".html"; var u = l + "/" + f + location.search.replace(/([?&])lang=(ja|en|es|ar)&?/, "$1").replace(/[?&]$/, "") + location.hash; if (rep) location.replace(u); else location.href = u; };
+  var goEn = function (rep, l) { var f = location.pathname.split("/").pop() || "index.html"; if (/^company\/|\/company\//.test(location.pathname)) return; if (!/\.html$/.test(f)) f += ".html"; var u = l + "/" + f + location.search.replace(/([?&])lang=(ja|en|de|fr|es|it|ar)&?/, "$1").replace(/[?&]$/, "") + location.hash; if (rep) location.replace(u); else location.href = u; };
   var want = q ? q[1] : (saved || nav);
   if (want !== "ja" && !/bot|crawl|spider|slurp|preview|facebookexternalhit/i.test(navigator.userAgent)) goEn(true, want);
   if (q && q[1] === "ja") try { localStorage.setItem("site-lang2", "ja"); } catch (e) {}
@@ -93,3 +93,5 @@ var BRAND = {
 (function(){document.querySelectorAll('.story-film').forEach(function(b){b.addEventListener('click',function(){var v=document.createElement('video');v.src=b.getAttribute('data-film');v.controls=true;v.autoplay=true;v.playsInline=true;v.className=b.className;v.poster=b.getAttribute('data-poster')||'v/story.jpg';b.replaceWith(v);v.play().catch(function(){})})});var p=document.querySelector('[data-play]');if(p)p.addEventListener('click',function(e){e.preventDefault();document.getElementById('story').scrollIntoView({behavior:'smooth'});var l=document.documentElement.getAttribute('data-lang')==='en'?'en':'ja',f=document.querySelector('button.story-film.'+l);if(f)f.click()})})();
 /* 2026-12-23: the film with sound, loaded only when pressed */
 (function(){var f=document.getElementById("film");if(f)f.addEventListener("click",function(){f.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/wsPm3LD2G_Y?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="TOKIWAZA"></iframe>'},{once:true})})();
+
+(function(){document.addEventListener("click",function(e){var d=document.querySelector(".lang details[open]");if(d&&!d.contains(e.target))d.open=false})})();
