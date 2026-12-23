@@ -1,0 +1,13 @@
+/* Arabic: right to left, joined letters (no letter spacing) */
+*{letter-spacing:0!important}
+body,button,select,.btn,.gold-btn{font-family:"Segoe UI","Geeza Pro","Noto Sans Arabic",Tahoma,Arial,sans-serif}
+h1,h2,h3,.lead,.logo+*,blockquote{font-family:"Segoe UI","Geeza Pro","Noto Naskh Arabic",Tahoma,serif;font-weight:600;font-style:normal!important;line-height:1.45!important}
+em,i{font-style:normal}.logo,.logo .mark{letter-spacing:.24em!important;direction:ltr}
+.top .tcopy{background:linear-gradient(270deg,#232428 0,#232428 38%,#23242899 48%,transparent 60%)}.top video.w{transform:translateX(-36%)}
+h1,h2,h3,.b-copy h1,.b-head h2,.ed h3,.set h3,.pt h3,.wnote h3,.offer .name,.say blockquote{font-family:"Segoe UI","Geeza Pro","Noto Naskh Arabic",Tahoma,serif!important}
+.offer .price small,.ed .p small,.set .p small,.price4 small{margin-left:0!important;margin-right:10px!important}.ed .p{white-space:normal!important}.ed .p small{display:block!important;margin:2px 0 0!important}
+.wnote li{padding-left:0;padding-right:18px}.wnote li::before{left:auto;right:2px}.product li::before,.offer li::before{left:auto;right:0}.product li,.offer li{padding-left:0;padding-right:34px}.doc ul{padding-left:0;padding-right:1.2em}
+.nav,.menu-btn{margin-left:0;margin-right:auto}.note{border-left:0;border-right:1px solid var(--gold);padding:4px 16px 4px 0}.features{border-left:0;border-right:1px solid var(--line)}
+.vs th,.vs td,.spec th,.spec td,td,th{text-align:right!important}.vs th,.vs td{padding:15px 0 15px 18px!important}.price4 small{margin-left:0;margin-right:8px}
+.film .p,.story-film .p{direction:rtl}.mnote{font-size:13px;color:var(--muted)}.lang{direction:ltr}.n87 b{letter-spacing:0!important}
+@media(max-width:700px){.top .tcopy{background:none}}

@@ -47,20 +47,21 @@ var BRAND = {
   }
   var saved = null;
   try { saved = localStorage.getItem("site-lang2"); } catch (e) {}
-  var q = /[?&]lang=(ja|en)/.exec(location.search);
+  var q = /[?&]lang=(ja|en|es|ar)/.exec(location.search);
   var jp = /(^|,)ja/i.test((navigator.languages || []).join(",") + "," + (navigator.language || "ja")); try { jp = jp || Intl.DateTimeFormat().resolvedOptions().timeZone === "Asia/Tokyo"; } catch (e) {}
   if (jp) { root.setAttribute("translate", "no"); root.classList.add("notranslate"); }
-  var nav = jp ? "ja" : "en";
+  var pick = function () { var a = navigator.languages || [navigator.language || ""]; for (var i = 0; i < a.length; i++) { var k = String(a[i]).slice(0, 2).toLowerCase(); if (k === "en" || k === "es" || k === "ar") return k; } return "en"; }; /* GO_L10N */
+  var nav = jp ? "ja" : pick();
   /* GO_EN 2026-12-24: English = the pages under /en/ */
-  var goEn = function (rep) { var f = location.pathname.split("/").pop() || "index.html"; if (/^company\/|\/company\//.test(location.pathname)) return; if (!/\.html$/.test(f)) f += ".html"; var u = "en/" + f + location.search.replace(/([?&])lang=(ja|en)&?/, "$1").replace(/[?&]$/, "") + location.hash; if (rep) location.replace(u); else location.href = u; };
+  var goEn = function (rep, l) { var f = location.pathname.split("/").pop() || "index.html"; if (/^company\/|\/company\//.test(location.pathname)) return; if (!/\.html$/.test(f)) f += ".html"; var u = l + "/" + f + location.search.replace(/([?&])lang=(ja|en|es|ar)&?/, "$1").replace(/[?&]$/, "") + location.hash; if (rep) location.replace(u); else location.href = u; };
   var want = q ? q[1] : (saved || nav);
-  if (want === "en" && !/bot|crawl|spider|slurp|preview|facebookexternalhit/i.test(navigator.userAgent)) goEn(true);
+  if (want !== "ja" && !/bot|crawl|spider|slurp|preview|facebookexternalhit/i.test(navigator.userAgent)) goEn(true, want);
   if (q && q[1] === "ja") try { localStorage.setItem("site-lang2", "ja"); } catch (e) {}
-  setLang(want);
+  setLang(want === "ja" ? "ja" : "en");
 
   document.addEventListener("click", function (ev) {
     var t = ev.target.closest ? ev.target.closest("[data-set-lang]") : null;
-    if (t) { ev.preventDefault(); var tl = t.getAttribute("data-set-lang"); setLang(tl, true); if (tl === "en") goEn(false); }
+    if (t) { ev.preventDefault(); var tl = t.getAttribute("data-set-lang"); if (tl === "ja") setLang(tl, true); else { try { localStorage.setItem("site-lang2", tl); } catch (e) {} goEn(false, tl); } }
     var m = ev.target.closest ? ev.target.closest(".menu-btn") : null;
     if (m) { var open = root.classList.toggle("nav-open"); m.setAttribute("aria-expanded", open ? "true" : "false"); }
   });
