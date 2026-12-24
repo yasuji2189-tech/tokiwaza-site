@@ -68,7 +68,7 @@
 <ol><li>Buy and install the app “TOKIWAZA”.</li><li>Open the app and choose the hand-assembly kit.</li><li>Buy the kit (JPY 2,000) inside the app and start building at once.</li></ol>
 <p class="fine">If you already own the app, you can add just the kit for JPY 2,000.</p>
 <p class="real">This is a 3D work you assemble on your screen. No physical parts or watch are shipped.</p></div><div class="offer" data-for="pc" hidden=""><p class="dev">PC, Windows and Mac</p><p class="price">15,000<small>JPY, tax incl.</small></p><p class="sum">Individually numbered. Includes both the finished watch and the hand-assembly kit.</p>
-<label for="kl">Language of the kit</label><select id="kl"><option value="ja">Japanese</option><option value="en">English</option><option value="es">Spanish</option><option value="pt">Portuguese (Brazil)</option><option value="zh">Traditional Chinese</option><option value="ar">Arabic</option></select>
+<label for="kl">Language of the kit</label><select id="kl"><option value="ja">Japanese</option><option value="en">English</option><option value="es">Spanish</option><option value="pt">Portuguese (Brazil)</option><option value="zh">Traditional Chinese</option><option value="ar">Arabic</option><option value="de">German</option><option value="fr">French</option><option value="it">Italian</option></select>
 <a class="k-btn" data-buy="pc">Buy with the kit</a>
 <p class="fine">Card, Apple Pay or Google Pay. Your download (about 320 MB) arrives right after payment.</p>
 <p class="real">This is a 3D work you assemble on your screen. No physical parts or watch are shipped.</p></div>
@@ -114,7 +114,7 @@ var KIT={ios:"https://apps.apple.com/app/id6846203344",android:"https://play.goo
 (function(){var q=new URLSearchParams(location.search),ua=navigator.userAgent||"",$=function(s){return [].slice.call(document.querySelectorAll(s))};
 var dev=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)?"ios":/Android/.test(ua)?"android":"pc";if(/^(ios|android|pc)$/.test(q.get("device")||""))dev=q.get("device");
 var game=q.get("from")==="game";$("[data-g]").forEach(function(e){e.hidden=(e.getAttribute("data-g")==="1")!==game});
-var kl=document.getElementById("kl"),n=((navigator.languages&&navigator.languages[0])||navigator.language||"ja").toLowerCase().slice(0,2);kl.value=["ja","en","es","pt","zh","ar"].indexOf(n)>=0?n:"en";
+var kl=document.getElementById("kl"),n=((navigator.languages&&navigator.languages[0])||navigator.language||"ja").toLowerCase().slice(0,2);kl.value=["ja","en","es","pt","zh","ar","de","fr","it"].indexOf(n)>=0?n:"en";
 function set(){KIT.pcUrl=KIT.pc+"?locale=en&client_reference_id=kit_"+kl.value;$("[data-for]").forEach(function(e){e.hidden=e.getAttribute("data-for")!==dev});$("[data-dev]").forEach(function(e){e.hidden=e.getAttribute("data-dev")===dev;e.style.display=e.hidden?"none":""});
 $("[data-buy]").forEach(function(a){var d=a.getAttribute("data-buy");a.href=d==="pc"?KIT.pcUrl:KIT[d]});var b=document.querySelector('[data-buy="'+dev+'"]');$("[data-main]").forEach(function(a){a.href=b.href;a.innerHTML=b.innerHTML})}
 kl.addEventListener("change",set);$("[data-dev]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();dev=a.getAttribute("data-dev");set()})});set();

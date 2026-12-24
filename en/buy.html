@@ -178,7 +178,7 @@
 <p class="fine">The finished watch together with a three-day kit in which you assemble this watch yourself, part by part. Following the on-screen instructions and the narration, you pick each part with the mouse, set its direction and tighten the screws. Allow about an hour to an hour and a half a day (this varies from person to person).</p>
 <div class="kitlang">
 <label for="kitLang">Language of the kit</label>
-<select data-kitlang="" id="kitLang"><option value="ja">Japanese</option><option value="en">English</option><option value="es">Spanish</option><option value="pt">Portuguese (Brazil)</option><option value="zh">Traditional Chinese</option><option value="ar">Arabic</option></select>
+<select data-kitlang="" id="kitLang"><option value="ja">Japanese</option><option value="en">English</option><option value="es">Spanish</option><option value="pt">Portuguese (Brazil)</option><option value="zh">Traditional Chinese</option><option value="ar">Arabic</option><option value="de">German</option><option value="fr">French</option><option value="it">Italian</option></select>
 <p class="fine">The kit’s instructions, subtitles and narration come in the language you choose. Japanese is always included as well.</p>
 </div>
 <a class="gold-btn" data-store="pckit" href="#">Buy with the kit</a>
@@ -189,7 +189,7 @@
 <p class="fine">You can add the kit alone. On the payment page, enter the number of your watch (for example FIWSHI-5101). We prepare the kit with the same number and send the download instructions by email within 24 hours of payment.</p>
 <div class="kitlang">
 <label for="kitLang2">Language of the kit</label>
-<select data-kitlang="" id="kitLang2"><option value="ja">Japanese</option><option value="en">English</option><option value="es">Spanish</option><option value="pt">Portuguese (Brazil)</option><option value="zh">Traditional Chinese</option><option value="ar">Arabic</option></select>
+<select data-kitlang="" id="kitLang2"><option value="ja">Japanese</option><option value="en">English</option><option value="es">Spanish</option><option value="pt">Portuguese (Brazil)</option><option value="zh">Traditional Chinese</option><option value="ar">Arabic</option><option value="de">German</option><option value="fr">French</option><option value="it">Italian</option></select>
 </div>
 <a class="gold-btn" data-store="pcaddon" href="#">Add the kit</a>
 </div>
@@ -326,14 +326,14 @@ var BUY = {
   }
   show(document.getElementById("after")); show(document.querySelector('[data-for="' + dev + '"]'));
   
-  var KL = ["ja", "en", "es", "pt", "zh", "ar"], sels = $("[data-kitlang]");
+  var KL = ["ja", "en", "es", "pt", "zh", "ar", "de", "fr", "it"], sels = $("[data-kitlang]");
   if (sels.length) {
     var nav = ((navigator.languages && navigator.languages[0]) || navigator.language || "en").toLowerCase().slice(0, 2), saved = null;
-    try { saved = localStorage.getItem("tokiwaza_buy_kitlang"); } catch (e) {}
+    try { saved = localStorage.getItem("tokiwaza_buy_kitlang2"); } catch (e) {}
     var cur = KL.indexOf(saved) >= 0 ? saved : KL.indexOf(nav) >= 0 ? nav : "en";
     var apply = function () { [].forEach.call(sels, function (x) { x.value = cur; });
       ["pckit", "pcaddon"].forEach(function (k) { [].forEach.call($('[data-store="' + k + '"]'), function (a) { if (BUY[k] && a.hasAttribute("href")) a.href = BUY[k] + "?locale=en&client_reference_id=kit_" + cur; }); });
-      try { localStorage.setItem("tokiwaza_buy_kitlang", cur); } catch (e) {} };
+      try { localStorage.setItem("tokiwaza_buy_kitlang2", cur); } catch (e) {} };
     [].forEach.call(sels, function (x) { x.addEventListener("change", function () { cur = x.value; apply(); }); }); apply();
   }
   if (BUY.autoJump && !preview && (dev === "ios" || dev === "android") && BUY[dev]) setTimeout(function () { location.href = BUY[dev]; }, 1200);

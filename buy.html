@@ -181,7 +181,7 @@
             <p class="fine"><span class="ja">この時計を、部品からご自分の手で組み立てる 3 日間のキットと、完成版のセットです。画面の説明と語りの声に沿って、マウスで部品を選び、向きを合わせ、ねじを締めていきます。目安は 1 日 1 時間〜1 時間半ほど（個人差があります）。</span><span class="en">The finished watch together with a three-day kit in which you assemble this watch yourself, part by part. Following the on-screen instructions and the narration, you pick each part with the mouse, set its direction and tighten the screws. Allow about an hour to an hour and a half a day (this varies from person to person).</span></p>
             <div class="kitlang">
               <label for="kitLang"><span class="ja">キットの言語</span><span class="en">Language of the kit</span></label>
-              <select id="kitLang" data-kitlang><option value="ja">日本語</option><option value="en">English</option><option value="es">Español</option><option value="pt">Português</option><option value="zh">繁體中文</option><option value="ar">العربية</option></select>
+              <select id="kitLang" data-kitlang><option value="ja">日本語</option><option value="en">English</option><option value="es">Español</option><option value="pt">Português</option><option value="zh">繁體中文</option><option value="ar">العربية</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="it">Italiano</option></select>
               <p class="fine"><span class="ja">キットの説明・字幕・語りの声が、選んだ言語になります。日本語にも切り替えられます。</span><span class="en">The kit’s instructions, subtitles and narration come in the language you choose. Japanese is always included as well.</span></p>
             </div>
             <a class="gold-btn" data-store="pckit" href="#"><span class="ja">キット付きを購入</span><span class="en">Buy with the kit</span></a>
@@ -192,7 +192,7 @@
             <p class="fine"><span class="ja">手作りキットだけを追加できます。お支払いの画面で、お持ちの時計の番号（例：FIWSHI-5101）をご入力ください。同じ番号のキットを用意し、お支払いから 24 時間以内にメールでご案内します。</span><span class="en">You can add the kit alone. On the payment page, enter the number of your watch (for example FIWSHI-5101). We prepare the kit with the same number and send the download instructions by email within 24 hours of payment.</span></p>
             <div class="kitlang">
               <label for="kitLang2"><span class="ja">キットの言語</span><span class="en">Language of the kit</span></label>
-              <select id="kitLang2" data-kitlang><option value="ja">日本語</option><option value="en">English</option><option value="es">Español</option><option value="pt">Português</option><option value="zh">繁體中文</option><option value="ar">العربية</option></select>
+              <select id="kitLang2" data-kitlang><option value="ja">日本語</option><option value="en">English</option><option value="es">Español</option><option value="pt">Português</option><option value="zh">繁體中文</option><option value="ar">العربية</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="it">Italiano</option></select>
             </div>
             <a class="gold-btn" data-store="pcaddon" href="#"><span class="ja">キットを追加で購入</span><span class="en">Add the kit</span></a>
           </div>
@@ -336,14 +336,14 @@ var BUY = {
   }
   show(document.getElementById("after")); show(document.querySelector('[data-for="' + dev + '"]'));
   // 12-20: the kit's language (default = the browser's) travels to Stripe as client_reference_id=kit_<lang> on both kit links
-  var KL = ["ja", "en", "es", "pt", "zh", "ar"], sels = $("[data-kitlang]");
+  var KL = ["ja", "en", "es", "pt", "zh", "ar", "de", "fr", "it"], sels = $("[data-kitlang]");
   if (sels.length) {
     var nav = ((navigator.languages && navigator.languages[0]) || navigator.language || "ja").toLowerCase().slice(0, 2), saved = null;
-    try { saved = localStorage.getItem("tokiwaza_buy_kitlang"); } catch (e) {}
+    try { saved = localStorage.getItem("tokiwaza_buy_kitlang2"); } catch (e) {}
     var cur = KL.indexOf(saved) >= 0 ? saved : KL.indexOf(nav) >= 0 ? nav : "en";
     var apply = function () { [].forEach.call(sels, function (x) { x.value = cur; });
       ["pckit", "pcaddon"].forEach(function (k) { [].forEach.call($('[data-store="' + k + '"]'), function (a) { if (BUY[k] && a.hasAttribute("href")) a.href = BUY[k] + "?client_reference_id=kit_" + cur; }); });
-      try { localStorage.setItem("tokiwaza_buy_kitlang", cur); } catch (e) {} };
+      try { localStorage.setItem("tokiwaza_buy_kitlang2", cur); } catch (e) {} };
     [].forEach.call(sels, function (x) { x.addEventListener("change", function () { cur = x.value; apply(); }); }); apply();
   }
   if (BUY.autoJump && !preview && (dev === "ios" || dev === "android") && BUY[dev]) setTimeout(function () { location.href = BUY[dev]; }, 1200);
