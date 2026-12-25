@@ -55,7 +55,7 @@ var BRAND = {
   /* GO_EN 2026-12-24: English = the pages under /en/ */
   var goEn = function (rep, l) { var f = location.pathname.split("/").pop() || "index.html"; if (/^company\/|\/company\//.test(location.pathname)) return; if (!/\.html$/.test(f)) f += ".html"; var u = l + "/" + f + location.search.replace(/([?&])lang=(ja|en|de|fr|es|it|ar)&?/, "$1").replace(/[?&]$/, "") + location.hash; if (rep) location.replace(u); else location.href = u; };
   var want = q ? q[1] : (saved || nav);
-  if (want !== "ja" && !/bot|crawl|spider|slurp|preview|facebookexternalhit/i.test(navigator.userAgent)) goEn(true, want);
+  if (want !== "ja" && !root.classList.contains("gate") && !/bot|crawl|spider|slurp|preview|facebookexternalhit/i.test(navigator.userAgent)) goEn(true, want);
   if (q && q[1] === "ja") try { localStorage.setItem("site-lang2", "ja"); } catch (e) {}
   setLang(want === "ja" ? "ja" : "en");
 

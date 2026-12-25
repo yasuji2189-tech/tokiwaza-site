@@ -1,0 +1,21 @@
+/* 12-26 the top page in the dress of the entrance and the app: the moving tourbillon on black */
+.site-header,.tokiwaza-eu-links{background:#060606!important}
+.top{background:#030303;border-bottom:0;display:block;height:auto}
+.top .tv{position:relative;overflow:hidden}
+.top .tv img,.top .tv video{position:absolute;inset:0;display:block;width:100%;height:100%;min-height:0;aspect-ratio:auto;object-fit:cover;object-position:50% 45%}
+.top .tcopy{position:relative;inset:auto;display:block;background:none;padding:0 0 56px;z-index:1}
+.top .tv{height:min(92vw,50vh);min-height:260px;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.top h1,.top h1.long{color:#f6ecd2}
+.top .btn.solid{background:linear-gradient(100deg,#c2984b,#f3e0ab 50%,#c79d4e);border-color:transparent;color:#171106}
+.top .btn.solid:hover{background:#f6e7b8;color:#171106}
+.top .btn{border-color:rgba(214,179,101,.5)}
+.top+section{border-top:0;background:linear-gradient(#030303,transparent 320px)}
+@media (min-width:1000px) and (min-aspect-ratio:1/1){
+ .top{height:min(calc(100vh - 64px),58vw);min-height:520px}
+ .top .tv{position:absolute;top:0;bottom:0;right:0;width:62%;height:auto;min-height:0;-webkit-mask-image:linear-gradient(90deg,transparent 4%,#000 42%),linear-gradient(#000 78%,transparent);mask-image:linear-gradient(90deg,transparent 4%,#000 42%),linear-gradient(#000 78%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+ .top .tcopy{position:absolute;inset:0;display:flex;align-items:center;padding:0}
+ .top .tcopy .cta{max-width:min(44vw,640px)}
+ .top p{max-width:min(29em,38vw)}
+ html[dir=rtl] .top .tv,.top[dir=rtl] .tv{right:auto;left:0;-webkit-mask-image:linear-gradient(270deg,transparent 4%,#000 42%),linear-gradient(#000 78%,transparent);mask-image:linear-gradient(270deg,transparent 4%,#000 42%),linear-gradient(#000 78%,transparent)}
+}
+@media (min-width:1000px) and (min-aspect-ratio:1/1){.top .tv{width:59%}.top h1,.top h1.long{font-size:clamp(28px,3.15vw,54px)}.top .tcopy .cta{max-width:min(41vw,600px)}}
