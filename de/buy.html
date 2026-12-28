@@ -180,14 +180,20 @@
 <div class="opt optsmall">
 <p class="optname">Sie besitzen die fertige Uhr schon?</p>
 <p class="price small"><span data-price="pcaddon"></span></p>
-<p class="fine">Sie können nur den Bausatz hinzufügen. Geben Sie auf der Zahlungsseite die Nummer Ihrer Uhr ein (zum Beispiel FIWSHI-5101). Wir bereiten den Bausatz mit derselben Nummer vor und senden die Download-Anleitung innerhalb von 24 Stunden nach der Zahlung per E-Mail.</p>
+<p class="fine">Sie können nur den Bausatz hinzufügen. Geben Sie die Nummer Ihrer Uhr ein (zum Beispiel FIWSHI-5101); sie steht in der E-Mail mit Ihrem Download. Der Bausatz trägt dieselbe Nummer und steht direkt nach der Zahlung zum Download bereit.</p>
+<div class="kitlang">
+<label for="ownNo">Nummer Ihrer Uhr</label>
+<input id="ownNo" type="text" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="FIWSHI-…" style="font:inherit;font-size:16px;color:inherit;background:transparent;border:1px solid currentColor;border-radius:4px;padding:.55em .7em;width:12em;max-width:100%;box-sizing:border-box">
+</div>
 <div class="kitlang">
 <label for="kitLang2">Sprache des Bausatzes</label>
 <select data-kitlang="" id="kitLang2"><option value="ja">Japanisch</option><option value="en">Englisch</option><option value="es">Spanisch</option><option value="pt">Portugiesisch (Brasilien)</option><option value="zh">Traditionelles Chinesisch</option><option value="ar">Arabisch</option><option value="de">Deutsch</option><option value="fr">Französisch</option><option value="it">Italienisch</option></select>
 </div>
 <a class="gold-btn" data-store="pcaddon" href="#">Bausatz hinzufügen</a>
+<p class="fine" id="ownMsg" role="status" aria-live="polite" hidden=""></p>
 </div>
 <p class="fine">Karte, Apple Pay oder Google Pay. Bei der fertigen Uhr und der Uhr mit Bausatz steht der Download direkt nach der Zahlung bereit. Der Download mit Bausatz umfasst etwa 320 MB.</p>
+<p class="fine">Auf dieser Seite wird die PC-Ausgabe über Link verkauft, einen Dienst von Stripe. Der Preis enthält die Umsatzsteuer; in vielen Ländern können Sie in Ihrer eigenen Währung zahlen. Für diese Käufe gelten die Bedingungen und die Erstattungsrichtlinie von Link; auf Ihrer Kartenabrechnung erscheint LINK.COM*.</p>
 </div>
 </div>
 </div>
@@ -284,9 +290,9 @@ var BUY = {
   android: "https://play.google.com/store/apps/details?id=com.tokiwaza.pocketwatch&hl=de",                     
   watch:   "https://apps.apple.com/app/id6844226217",                     
   wear:    "https://play.google.com/store/apps/details?id=com.tokiwaza.pocketwatch.wear&hl=de", wearb: "https://play.google.com/store/apps/details?id=com.tokiwaza.pocketwatch.wearb&hl=de",                     
-  pc:      "https://buy.stripe.com/9B6eVd7TI3AZbQN04j38405?locale=de",
-  pckit:   "https://buy.stripe.com/cNibJ15LAc7v3kh04j38404",                     
-  pcaddon: "https://buy.stripe.com/00wcN50rggnLf2ZbN138406",                     
+  pc:      "https://buy.stripe.com/dRm9ATb5U8Vj8EB3gv38409?locale=de",
+  pckit:   "https://buy.stripe.com/bJe3cv5LA1sRbQN2cr38408",                     
+  pcaddon: "https://buy.stripe.com/6oU00j2zo0oN9IFcR53840a",                     
   autoJump: false,                  
   price: { phone: ["10.000", "10.000"], watch: ["3.000", "3.000"], pc: ["10.000", "10.000"], pckit: ["15.000", "15.000"], pcaddon: ["5.000", "5.000"] }
 };
@@ -323,10 +329,23 @@ var BUY = {
     try { saved = localStorage.getItem("tokiwaza_buy_kitlang2"); } catch (e) {}
     var cur = KL.indexOf(saved) >= 0 ? saved : KL.indexOf(nav) >= 0 ? nav : "en";
     var apply = function () { [].forEach.call(sels, function (x) { x.value = cur; });
-      ["pckit", "pcaddon"].forEach(function (k) { [].forEach.call($('[data-store="' + k + '"]'), function (a) { if (BUY[k] && a.hasAttribute("href")) a.href = BUY[k] + "?locale=de&client_reference_id=kit_" + cur; }); });
+      ["pckit"].forEach(function (k) { [].forEach.call($('[data-store="' + k + '"]'), function (a) { if (BUY[k] && a.hasAttribute("href")) a.href = BUY[k] + "?locale=de&client_reference_id=kit_" + cur; }); });
       try { localStorage.setItem("tokiwaza_buy_kitlang2", cur); } catch (e) {} };
     [].forEach.call(sels, function (x) { x.addEventListener("change", function () { cur = x.value; apply(); }); }); apply();
   }
+  /* 12-29 the kit for an owner: the number is checked before the payment; the kit of that number is ready and arrives at once */
+  (function () {
+    var no = document.getElementById("ownNo"), msg = document.getElementById("ownMsg"), b = document.querySelector('[data-store="pcaddon"]');
+    if (!no || !b || !b.hasAttribute("href")) return;
+    var say = function (t) { msg.textContent = t; msg.hidden = !t; }, busy = false;
+    var go = function (ev) { ev.preventDefault(); if (busy) return; var v = no.value.trim(); if (!v) { say("Bitte geben Sie die Nummer Ihrer Uhr ein."); no.focus(); return; }
+      busy = true; say("Wird geprüft …");
+      fetch("https://tokiwaza-delivery.reception-relay.workers.dev/own?serial=" + encodeURIComponent(v) + "&lang=" + cur).then(function (r) { return r.json(); }).then(function (r) {
+        busy = false; if (!r.ours) { say("Diese Nummer gehört zu keiner von uns verkauften Uhr. Bitte sehen Sie in der E-Mail mit Ihrem Download nach oder schreiben Sie an info@tokiwaza.com."); no.focus(); return; }
+        location.href = BUY.pcaddon + "?locale=de&client_reference_id=kit_" + cur + "_" + r.serial;
+      }).catch(function () { busy = false; say("Die Nummer konnte nicht geprüft werden. Bitte versuchen Sie es noch einmal oder schreiben Sie an info@tokiwaza.com."); }); };
+    b.href = "#"; b.addEventListener("click", go); no.addEventListener("keydown", function (e) { if (e.key === "Enter") go(e); });
+  })();
   if (BUY.autoJump && !preview && (dev === "ios" || dev === "android") && BUY[dev]) setTimeout(function () { location.href = BUY[dev]; }, 1200);
 })();
 </script>
