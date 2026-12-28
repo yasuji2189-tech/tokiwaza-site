@@ -12,7 +12,7 @@ var BRAND = {
   legalEn: "Sasaki Keiei Keisan Center Co., Ltd.",
   companyEn: "TOKIWAZA",  // 英語表記（仮：登記・名刺の表記があれば合わせる）
   domain: "tokiwaza.com",              // ドメイン（2026-11-29 取得済み。tokiwaza.jp も保有）
-  email: "info@tokiwaza.com",          // 問い合わせ用メール（2026-11-29 ImprovMX で yasu2189@j.gmobb.jp へ転送、届くことを確認済み）
+  email: "info@tokiwaza.com",          // 問い合わせ用メール
   year: "2026"
 };
 
@@ -50,8 +50,8 @@ var BRAND = {
   var q = /[?&]lang=(ja|en|de|fr|es|it|ar)/.exec(location.search);
   var jp = /(^|,)ja/i.test((navigator.languages || []).join(",") + "," + (navigator.language || "ja")); try { jp = jp || Intl.DateTimeFormat().resolvedOptions().timeZone === "Asia/Tokyo"; } catch (e) {}
   if (jp) { root.setAttribute("translate", "no"); root.classList.add("notranslate"); }
-  var pick = function () { var a = navigator.languages || [navigator.language || ""]; for (var i = 0; i < a.length; i++) { var k = String(a[i]).slice(0, 2).toLowerCase(); if (/^(en|de|fr|es|it|ar)$/.test(k)) return k; } return "en"; }; /* GO_L10N */
-  var nav = jp ? "ja" : pick();
+  var pick = function () { var a = navigator.languages || [navigator.language || ""]; for (var i = 0; i < a.length; i++) { var k = String(a[i]).slice(0, 2).toLowerCase(); if (/^(ja|en|de|fr|es|it|ar)$/.test(k)) return k; } return "en"; }; /* GO_L10N */
+  var nav = pick(); /* 12-29: the first language of the browser that we have; the time zone no longer decides (visitors living in Japan) */
   /* GO_EN 2026-12-24: English = the pages under /en/ */
   var goEn = function (rep, l) { var f = location.pathname.split("/").pop() || "index.html"; if (/^company\/|\/company\//.test(location.pathname)) return; if (!/\.html$/.test(f)) f += ".html"; var u = l + "/" + f + location.search.replace(/([?&])lang=(ja|en|de|fr|es|it|ar)&?/, "$1").replace(/[?&]$/, "") + location.hash; if (rep) location.replace(u); else location.href = u; };
   var want = q ? q[1] : (saved || nav);
