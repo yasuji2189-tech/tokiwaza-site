@@ -290,7 +290,7 @@ var BUY = {
   android: "https://play.google.com/store/apps/details?id=com.tokiwaza.pocketwatch&hl=ar",                     
   watch:   "https://apps.apple.com/app/id6844226217",                     
   wear:    "https://play.google.com/store/apps/details?id=com.tokiwaza.pocketwatch.wear&hl=ar", wearb: "https://play.google.com/store/apps/details?id=com.tokiwaza.pocketwatch.wearb&hl=ar",                     
-  pc:      "https://buy.stripe.com/dRm9ATb5U8Vj8EB3gv38409?locale=en",
+  pc:      "https://buy.stripe.com/dRm9ATb5U8Vj8EB3gv38409?locale=ar",
   pckit:   "https://buy.stripe.com/bJe3cv5LA1sRbQN2cr38408",                     
   pcaddon: "https://buy.stripe.com/6oU00j2zo0oN9IFcR53840a",                     
   autoJump: false,                  
@@ -329,7 +329,7 @@ var BUY = {
     try { saved = localStorage.getItem("tokiwaza_buy_kitlang2"); } catch (e) {}
     var cur = KL.indexOf(saved) >= 0 ? saved : KL.indexOf(nav) >= 0 ? nav : "en";
     var apply = function () { [].forEach.call(sels, function (x) { x.value = cur; });
-      ["pckit"].forEach(function (k) { [].forEach.call($('[data-store="' + k + '"]'), function (a) { if (BUY[k] && a.hasAttribute("href")) a.href = BUY[k] + "?locale=en&client_reference_id=kit_" + cur; }); });
+      ["pckit"].forEach(function (k) { [].forEach.call($('[data-store="' + k + '"]'), function (a) { if (BUY[k] && a.hasAttribute("href")) a.href = BUY[k] + "?locale=ar&client_reference_id=kit_" + cur; }); });
       try { localStorage.setItem("tokiwaza_buy_kitlang2", cur); } catch (e) {} };
     [].forEach.call(sels, function (x) { x.addEventListener("change", function () { cur = x.value; apply(); }); }); apply();
   }
@@ -342,7 +342,7 @@ var BUY = {
       busy = true; say("جارٍ التحقق…");
       fetch("https://tokiwaza-delivery.reception-relay.workers.dev/own?serial=" + encodeURIComponent(v) + "&lang=" + cur).then(function (r) { return r.json(); }).then(function (r) {
         busy = false; if (!r.ours) { say("لم نجد هذا الرقم بين الساعات التي بعناها. راجع رسالة التنزيل أو راسلنا على info@tokiwaza.com."); no.focus(); return; }
-        location.href = BUY.pcaddon + "?locale=en&client_reference_id=kit_" + cur + "_" + r.serial;
+        location.href = BUY.pcaddon + "?locale=ar&client_reference_id=kit_" + cur + "_" + r.serial;
       }).catch(function () { busy = false; say("تعذّر التحقق من الرقم. حاول مرة أخرى أو راسلنا على info@tokiwaza.com."); }); };
     b.href = "#"; b.addEventListener("click", go); no.addEventListener("keydown", function (e) { if (e.key === "Enter") go(e); });
   })();
